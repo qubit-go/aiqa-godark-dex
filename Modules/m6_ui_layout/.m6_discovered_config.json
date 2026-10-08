@@ -1,0 +1,27 @@
+{
+  "chrome": {
+    "narrowest_width": 360,
+    "app_build": "v1.2.0-testnet",
+    "updated_at": "2026-10-09T02:45:00Z"
+  },
+  "chromium": {
+    "narrowest_width": 360,
+    "app_build": "v1.2.0-testnet",
+    "updated_at": "2026-10-09T02:45:00Z"
+  },
+  "firefox": {
+    "narrowest_width": 360,
+    "app_build": "v1.2.0-testnet",
+    "updated_at": "2026-10-09T02:45:00Z"
+  },
+  "webkit": {
+    "narrowest_width": 360,
+    "app_build": "v1.2.0-testnet",
+    "updated_at": "2026-10-09T02:45:00Z"
+  },
+  "edge": {
+    "narrowest_width": 360,
+    "app_build": "v1.2.0-testnet",
+    "updated_at": "2026-10-09T02:45:00Z"
+  }
+}

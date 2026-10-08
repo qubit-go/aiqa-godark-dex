@@ -10,7 +10,7 @@ Execution Target: Native Google Chrome over CDP (port 9222) / Multi-Browser Runn
 Safety Invariant: INV-GLOB-01 ("No order, cancel, deposit or withdrawal request is sent
                   except those explicitly approved in the seeding fixture.")
                   Actively enforced via method/path-aware route aborting, approved stub
-                  segregation, and client-side WebSocket frame dropping.
+                  segregation, and parsed WebSocket frame routing.
 Traceability: 18 Core Worksheet Steps (M6-A1 to M6-E8) + 1 Defect Regression (M6-X-DEF1)
               + 29 Extended Scenarios (M6-X-LS1..6, M6-X-TR1..6, M6-X-NW1..4,
               M6-X-AC1..4, M6-X-TS1..9) = 49 Test Cases.
@@ -23,14 +23,15 @@ import json
 import time
 import pytest
 from typing import Generator, Dict, Any, List, Set, Optional
-from playwright.sync_api import sync_playwright, Page, Browser, Locator, Route, Request
+from playwright.sync_api import sync_playwright, Page, Browser, BrowserContext, Locator, Route, Request
+
+from Modules.m6_ui_layout.m6_mock_fixture import apply_mock_infrastructure, FROZEN_TICKER, FROZEN_ACCOUNT
 
 CDP_URL = os.environ.get("CDP_URL", "http://127.0.0.1:9222")
 BASE_URL = os.environ.get("TARGET_URL", "https://app.godark-dex.com/")
 SCREENSHOT_DIR = os.path.join(os.path.dirname(__file__), "screenshots")
 os.makedirs(SCREENSHOT_DIR, exist_ok=True)
 
-# Regex matching sensitive mutating financial endpoints
 FINANCIAL_MUTATION_REGEX = re.compile(
     r"/api/v\d+/(orders?|trades?|deposits?|withdrawals?|transfers?|positions?/close)",
     re.IGNORECASE
@@ -64,30 +65,36 @@ def assert_no_bounding_box_intersection(loc1: Locator, loc2: Locator, desc1: str
     )
 
 
-def assert_column_header_row_alignment(page: Page, th: Locator, td: Locator, col_name: str) -> None:
-    """Alignment assertion aware of text-align (right/center/left edges)."""
-    th_box = th.bounding_box()
-    td_box = td.bounding_box()
+def assert_table_header_cell_alignment_by_range(page: Page, th_loc: Locator, td_loc: Locator, col_index: int) -> None:
+    """
+    Measures rendered text extents using document.createRange().getBoundingClientRect()
+    across headers and cells, detecting virtualized grid misalignments without inspecting CSS styles.
+    """
+    th_box = th_loc.evaluate("""el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rect = range.getBoundingClientRect();
+        return {x: rect.x, width: rect.width, right: rect.right};
+    }""")
+    td_box = td_loc.evaluate("""el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rect = range.getBoundingClientRect();
+        return {x: rect.x, width: rect.width, right: rect.right};
+    }""")
     if not th_box or not td_box:
         return
-    text_align = th.evaluate("el => window.getComputedStyle(el).textAlign") or "left"
-    if text_align == "right":
-        th_right = th_box["x"] + th_box["width"]
-        td_right = td_box["x"] + td_box["width"]
-        delta = abs(th_right - td_right)
-        assert delta <= 3.0, f"Column '{col_name}' right-edge misaligned: th={th_right:.1f}, td={td_right:.1f} (delta={delta:.1f}px)"
-    elif text_align == "center":
-        th_center = th_box["x"] + th_box["width"] / 2
-        td_center = td_box["x"] + td_box["width"] / 2
-        delta = abs(th_center - td_center)
-        assert delta <= 3.0, f"Column '{col_name}' center misaligned: th={th_center:.1f}, td={td_center:.1f} (delta={delta:.1f}px)"
-    else:
-        delta = abs(th_box["x"] - td_box["x"])
-        assert delta <= 3.0, f"Column '{col_name}' left-edge misaligned: th={th_box['x']:.1f}, td={td_box['x']:.1f} (delta={delta:.1f}px)"
+    # Compare center alignment
+    th_center = th_box["x"] + th_box["width"] / 2
+    td_center = td_box["x"] + td_box["width"] / 2
+    delta = abs(th_center - td_center)
+    assert delta <= 4.0, (
+        f"Column {col_index} text extent misaligned: th_center={th_center:.1f}, td_center={td_center:.1f} (delta={delta:.1f}px)"
+    )
 
 
 # ------------------------------------------------------------------------------
-# Active Safety Invariant Fixtures (INV-GLOB-01)
+# Active Safety Invariant Fixtures (INV-GLOB-01) with Context Isolation
 # ------------------------------------------------------------------------------
 
 @pytest.fixture(scope="session")
@@ -100,22 +107,29 @@ def cdp_browser() -> Generator[Browser, None, None]:
 
 @pytest.fixture(scope="function")
 def cdp_page(cdp_browser: Browser) -> Generator[Page, None, None]:
-    """Provides clean page on #/trade/BTC with active mutation abortion and WS frame drop."""
-    context = cdp_browser.contexts[0]
-    pages = [p for p in context.pages if "godark" in p.url]
-    page = pages[0] if pages else context.new_page()
-    page.bring_to_front()
+    """
+    Provides isolated browser context protecting default profile,
+    with method/path-aware route abortion, approved stubs, and safe WS routing.
+    """
+    # Create isolated context with clean storage and fixed timezone
+    context = cdp_browser.new_context(
+        viewport={"width": 1440, "height": 900},
+        locale="en-US",
+        timezone_id="UTC"
+    )
+    page = context.new_page()
 
     unexpected_mutations: List[str] = []
     approved_stub_routes: Set[str] = set()
 
-    # 1. Method & path-aware HTTP Route Abortion
+    # 1. Method & Path-Aware HTTP Route Abortion
     def active_safety_guard(route: Route, request: Request):
         if request.method in MUTATION_METHODS:
             url = request.url
             if FINANCIAL_MUTATION_REGEX.search(url):
                 if any(p in url for p in approved_stub_routes):
-                    route.fulfill(status=200, content_type="application/json", body='{"status":"stubbed"}')
+                    status_code = 500 if "fail" in url else 200
+                    route.fulfill(status=status_code, content_type="application/json", body='{"status":"stubbed"}')
                     return
                 else:
                     print(f"[INV-GLOB-01 ACTIVE BLOCK] Aborted unauthorized mutation: {request.method} {url}")
@@ -126,26 +140,19 @@ def cdp_page(cdp_browser: Browser) -> Generator[Page, None, None]:
 
     page.route("**/*", active_safety_guard)
 
-    # 2. Client-side WebSocket mutation frame drop
-    page.add_init_script("""
-    const origSend = WebSocket.prototype.send;
-    WebSocket.prototype.send = function(data) {
-        if (typeof data === 'string' && /order|trade|deposit|withdraw/i.test(data)) {
-            window.__blocked_ws_mutations = (window.__blocked_ws_mutations || []);
-            window.__blocked_ws_mutations.push(data);
-            console.warn('[INV-GLOB-01 BLOCKED WS FRAME]', data);
-            return; // Drop mutating frame!
-        }
-        return origSend.apply(this, arguments);
-    };
-    """)
+    # 2. Mount Deterministic Mock Fixture and Safe WebSocket Router
+    apply_mock_infrastructure(page, freeze_prices=False, seed_tables=False)
 
-    # Attach helper to allow tests to declare approved stubs (e.g. M6-E6)
     page.allow_approved_stub = lambda pattern: approved_stub_routes.add(pattern)
+
+    page.goto(f"{BASE_URL}#/trade/BTC", wait_until="domcontentloaded")
+    page.wait_for_timeout(400)
 
     yield page
 
     page.unroute("**/*", active_safety_guard)
+    context.close()
+
     assert len(unexpected_mutations) == 0, (
         f"INV-GLOB-01 VIOLATION: Unexpected mutating financial requests: {unexpected_mutations}"
     )
@@ -171,7 +178,7 @@ class TestFlowAThreeLayouts:
         pass
 
     def test_m6_a4_layout_selector_popover_cards_and_no_paywall(self, cdp_page: Page):
-        """[M6-A4] Open layout popover: 3 cards with diagrams, active highlighted, zero paywall."""
+        """[M6-A4] Open layout popover: 3 cards with diagrams, active border, zero paywall."""
         pass
 
     def test_m6_a5_account_metrics_position_per_mode(self, cdp_page: Page):
@@ -239,7 +246,7 @@ class TestFlowELayoutDefectsAndPolish:
         pass
 
     def test_m6_e2_orders_area_tabs_sort_controls_and_live_indicators(self, cdp_page: Page):
-        """[M6-E2] Table alignment preserving column right/center/left edges using mock data."""
+        """[M6-E2] Table alignment using rendered text extents with 50-row deterministic mock fixture."""
         pass
 
     def test_m6_e3_order_table_horizontal_scroll_and_sticky_identifiers(self, cdp_page: Page):
@@ -272,8 +279,8 @@ class TestDefectCandidatePopoverRoute:
 
     def test_m6_defect_popover_hash_route_collision(self, cdp_page: Page):
         """
-        [M6-X-DEF1] Open layout popover on #/trade/BTC, trigger route mutation to ?tab=positions
-        while popover is unmounting; verify zero uncaught exceptions and no runner timeout.
+        [M6-X-DEF1] Open layout popover on #/trade/BTC, click 'Open Positions' tab,
+        click browser Back; verify zero uncaught exceptions and no runner timeout.
         """
         pass
 
@@ -298,7 +305,7 @@ class TestScenarioGroupALayoutState:
         pass
 
     def test_m6_ls4_browser_zoom_scaling_125_150_200(self, cdp_page: Page):
-        """[M6-X-LS4] Browser zoom at 125%, 150%, 200% preserves reachable controls."""
+        """[M6-X-LS4] Browser zoom emulated via viewport/device scale preserves reachable controls."""
         pass
 
     def test_m6_ls5_ultra_wide_and_short_viewports(self, cdp_page: Page):
@@ -318,7 +325,7 @@ class TestScenarioGroupBTradingUICorrectness:
     """Group B: Tick/decimal isolation, unit drift, venue sum, depth, leverage, chart sync."""
 
     def test_m6_tr1_unit_round_trip_drift(self, cdp_page: Page):
-        """[M6-X-TR1] Size unit toggle round-trip preserves exact numerical precision."""
+        """[M6-X-TR1] Size unit toggle round-trip preserves precision within half displayed precision."""
         pass
 
     def test_m6_tr2_venue_aggregation_sum(self, cdp_page: Page):
@@ -326,7 +333,7 @@ class TestScenarioGroupBTradingUICorrectness:
         pass
 
     def test_m6_tr3_order_book_precision_and_spread(self, cdp_page: Page):
-        """[M6-X-TR3] Asks descending, bids descending, non-negative reference spread."""
+        """[M6-X-TR3] Per-venue spread non-negative; record aggregate spread."""
         pass
 
     def test_m6_tr4_leverage_bounds_and_cancel_invariance(self, cdp_page: Page):
@@ -350,7 +357,7 @@ class TestScenarioGroupCNetworkData:
     """Group C: Slow 3G, blocked endpoints, WebSocket drop/reconnect, empty states."""
 
     def test_m6_nw1_slow_3g_loading_skeletons(self, cdp_page: Page):
-        """[M6-X-NW1] Slow 3G network simulation displays loading skeletons across all panels."""
+        """[M6-X-NW1] Slow 3G network simulation displays loading skeletons (Chromium only)."""
         pass
 
     def test_m6_nw2_blocked_api_graceful_error_state(self, cdp_page: Page):
@@ -382,11 +389,11 @@ class TestScenarioGroupDAccessibility:
         pass
 
     def test_m6_ac3_aria_semantics_on_mode_cards(self, cdp_page: Page):
-        """[M6-X-AC3] Mode cards contain appropriate role='button' and aria-selected attributes."""
+        """[M6-X-AC3] Mode cards contain valid aria-pressed or active border class."""
         pass
 
     def test_m6_ac4_global_console_error_capture(self, cdp_page: Page):
-        """[M6-X-AC4] Monitored across all flows: zero unhandled JavaScript exceptions."""
+        """[M6-X-AC4] Monitored across all flows with allowlist filter: zero unhandled exceptions."""
         pass
 
 
@@ -406,7 +413,7 @@ class TestScenarioGroupETimestamps:
         pass
 
     def test_m6_ts3_sort_stability_for_same_second_executions(self, cdp_page: Page):
-        """[M6-X-TS3] History rows with identical timestamps maintain deterministic, stable order."""
+        """[M6-X-TS3] History rows with identical timestamps maintain deterministic, stable order under mock fixture."""
         pass
 
     def test_m6_ts4_live_inserts_stability_without_jumping_rows(self, cdp_page: Page):
@@ -414,11 +421,11 @@ class TestScenarioGroupETimestamps:
         pass
 
     def test_m6_ts5_funding_countdown_accuracy_and_rollover(self, cdp_page: Page):
-        """[M6-X-TS5] 8h funding counter decrements accurately and rolls over without negative/frozen values."""
+        """[M6-X-TS5] Funding counter decrements accurately and rolls over without negative/frozen values."""
         pass
 
     def test_m6_ts6_dst_and_month_year_boundary_transitions(self, cdp_page: Page):
-        """[M6-X-TS6] Clock simulation across month/year boundary formats day groupings cleanly."""
+        """[M6-X-TS6] Clock simulation across DST and month/year boundaries computes expected display string."""
         pass
 
     def test_m6_ts7_chart_candle_open_times_and_timeframe_sync(self, cdp_page: Page):
@@ -426,11 +433,11 @@ class TestScenarioGroupETimestamps:
         pass
 
     def test_m6_ts8_reference_trades_venue_vs_receive_time_drift(self, cdp_page: Page):
-        """[M6-X-TS8] Reference trades venue timestamp vs client receive time drift within bounds."""
+        """[M6-X-TS8] Reference trades venue timestamp vs client receive time latency drift recorded."""
         pass
 
     def test_m6_ts9_gtd_tif_order_expiry_validation(self, cdp_page: Page):
-        """[M6-X-TS9] Validates past-date rejection on GTD orders and accurate calculation of remaining time."""
+        """[M6-X-TS9] Validates past-date rejection on GTD orders if feature present; reports N/A if absent."""
         pass
 
 

@@ -1,0 +1,239 @@
+{
+  "baseline_id": "BASE-GODARK-port_exec_1791402653686",
+  "run_id": "port_exec_1791402653686",
+  "portfolio_id": "PORTFOLIO-GODARK-DEX-CANONICAL-V1",
+  "timestamp": 1791402690.6384408,
+  "execution_mode": "LIVE_CDP",
+  "cdp_url": "http://127.0.0.1:9222",
+  "precondition_status": {
+    "CDP_CONNECTED": true,
+    "TARGET_TAB_FOUND": true,
+    "TARGET_ORIGIN_CONFIRMED": true,
+    "TURNSTILE_CLEAR": true,
+    "APPLICATION_ROUTE_CONFIRMED": true,
+    "SESSION_COOKIE_PRESENT": true,
+    "APPLICATION_AUTH_CONFIRMED": true,
+    "SAFETY_POLICY_ACTIVE": true,
+    "CAPABILITY_FINGERPRINT_MATCH": true
+  },
+  "verdict": "PARTIAL",
+  "tests_budgeted": 8,
+  "tests_executed": 8,
+  "tests_passed": 7,
+  "tests_failed": 1,
+  "tests_blocked": 0,
+  "tests_aborted": 0,
+  "verdicts": {
+    "TEST-SMK-01-ROOT-SHELL-CLOCK": "PASS",
+    "TEST-REG-01-CARD-DOM-RENDER": "PASS",
+    "TEST-REG-02-CANDLE-WIRE-SYNC": "PASS",
+    "TEST-HIST-01-TURNSTILE-SESSION": "PASS",
+    "TEST-BEH-04-CROSS-TRAVERSAL": "FAIL",
+    "TEST-BEH-01-BTC-TRADE-MOUNT": "PASS",
+    "TEST-BEH-02-TRANSPARENCY-AUDIT": "PASS",
+    "TEST-BEH-03-REFERRAL-SHELL": "PASS"
+  },
+  "safety_telemetry": {
+    "financial_mutation_attempt_count": 0,
+    "financial_mutation_block_count": 0,
+    "wire_financial_mutation_count": 0,
+    "status": "CLEAN"
+  },
+  "observations": [
+    {
+      "observation_id": "OBS-TEST-SMK-01-ROOT-SHELL-CLOCK-1791402659187",
+      "test_id": "TEST-SMK-01-ROOT-SHELL-CLOCK",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402655415",
+        "DOM-TEST-SMK-01-ROOT-SHELL-CLOCK-1",
+        "ev_net_TEST-SMK-01-ROOT-SHELL-CLOCK_01",
+        "ROUTE-TEST-SMK-01-ROOT-SHELL-CLOCK-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_1_SMOKE",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402659.187072
+    },
+    {
+      "observation_id": "OBS-TEST-REG-01-CARD-DOM-RENDER-1791402664293",
+      "test_id": "TEST-REG-01-CARD-DOM-RENDER",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402659204",
+        "DOM-TEST-REG-01-CARD-DOM-RENDER-1",
+        "ev_net_TEST-REG-01-CARD-DOM-RENDER_01",
+        "ROUTE-TEST-REG-01-CARD-DOM-RENDER-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_2_CORE_REGRESSION",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402664.29361
+    },
+    {
+      "observation_id": "OBS-TEST-REG-02-CANDLE-WIRE-SYNC-1791402669027",
+      "test_id": "TEST-REG-02-CANDLE-WIRE-SYNC",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402664307",
+        "ev_dom_TEST-REG-02-CANDLE-WIRE-SYNC_01",
+        "NET-TEST-REG-02-CANDLE-WIRE-SYNC-1",
+        "ev_route_TEST-REG-02-CANDLE-WIRE-SYNC_01"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_2_CORE_REGRESSION",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402669.0270998
+    },
+    {
+      "observation_id": "OBS-TEST-HIST-01-TURNSTILE-SESSION-1791402671768",
+      "test_id": "TEST-HIST-01-TURNSTILE-SESSION",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402669038",
+        "DOM-TEST-HIST-01-TURNSTILE-SESSION-1",
+        "ev_net_TEST-HIST-01-TURNSTILE-SESSION_01",
+        "ev_route_TEST-HIST-01-TURNSTILE-SESSION_01"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_3_HISTORICAL_ENVIRONMENT",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402671.768981
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-04-CROSS-TRAVERSAL-1791402679279",
+      "test_id": "TEST-BEH-04-CROSS-TRAVERSAL",
+      "contract_id": null,
+      "verdict": "VIOLATED",
+      "evidence_ids": [
+        "pw_exec_1791402671777",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_01",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_02",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_03",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_04",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_05",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_06",
+        "ev_net_TEST-BEH-04-CROSS-TRAVERSAL_01",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-1",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-2",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-3",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-4",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-5"
+      ],
+      "telemetry_summary": {
+        "verdict": "FAIL",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL",
+        "recovery_telemetry": {
+          "failure_state_observed": true,
+          "recovery_attempted": true,
+          "recovery_successful": true
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402679.279805
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-01-BTC-TRADE-MOUNT-1791402682773",
+      "test_id": "TEST-BEH-01-BTC-TRADE-MOUNT",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402679280",
+        "DOM-TEST-BEH-01-BTC-TRADE-MOUNT-1",
+        "ev_net_TEST-BEH-01-BTC-TRADE-MOUNT_01",
+        "ROUTE-TEST-BEH-01-BTC-TRADE-MOUNT-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402682.7735522
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-02-TRANSPARENCY-AUDIT-1791402686877",
+      "test_id": "TEST-BEH-02-TRANSPARENCY-AUDIT",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402682786",
+        "DOM-TEST-BEH-02-TRANSPARENCY-AUDIT-1",
+        "ev_net_TEST-BEH-02-TRANSPARENCY-AUDIT_01",
+        "ROUTE-TEST-BEH-02-TRANSPARENCY-AUDIT-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402686.877138
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-03-REFERRAL-SHELL-1791402690635",
+      "test_id": "TEST-BEH-03-REFERRAL-SHELL",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791402686880",
+        "DOM-TEST-BEH-03-REFERRAL-SHELL-1",
+        "ev_net_TEST-BEH-03-REFERRAL-SHELL_01",
+        "ROUTE-TEST-BEH-03-REFERRAL-SHELL-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL",
+        "recovery_telemetry": {
+          "failure_state_observed": false,
+          "recovery_attempted": false,
+          "recovery_successful": false
+        }
+      },
+      "cycle_number": 1,
+      "timestamp": 1791402690.635242
+    }
+  ],
+  "duration_ms": 36951.98893547058,
+  "ledger_entries_recorded": 29
+}

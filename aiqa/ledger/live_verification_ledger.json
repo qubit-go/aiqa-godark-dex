@@ -1,0 +1,71 @@
+{
+  "MLS-APP-CAP-ROUTE-01-initial_render": {
+    "milestone_id": "MLS-APP-CAP-ROUTE-01-initial_render",
+    "objective_id": "COV-OBJ-ROUTE-APP-CAP-ROUTE-01",
+    "capability_id": "APP-CAP-ROUTE-01",
+    "surface": "/trade",
+    "behavior_type": "initial_render",
+    "expected_behavior": "Verified initial render of /trade surface",
+    "required_evidence_types": [
+      "DOM_EVIDENCE"
+    ],
+    "first_verified_at": 1791373849.815889,
+    "last_verified_at": 1791373849.815889,
+    "last_verified_cycle": 1,
+    "verification_count": 1,
+    "evidence_fingerprint": "66909fa6fe14ff7e",
+    "observation_fingerprint": "f68cd366e62456e7",
+    "dom_capability_fingerprint": "",
+    "network_contract_fingerprint": "",
+    "status": "SATISFIED",
+    "evidence_ids": [
+      "EV-LIVE-TRADE-BASE"
+    ],
+    "baseline_version": "v1.0",
+    "raw_evidence_summary": {
+      "route": "/trade",
+      "container_present": true,
+      "action_count": 2,
+      "assertions_passed": 3
+    },
+    "normalized_observations": {
+      "surface": "/trade",
+      "order_book_state": "ACTIVE",
+      "btc_price": "$83,596.61",
+      "time": "2026-10-07T11:30:00Z"
+    }
+  },
+  "MLS-APP-CAP-ROUTE-05-initial_render": {
+    "milestone_id": "MLS-APP-CAP-ROUTE-05-initial_render",
+    "objective_id": "COV-OBJ-ROUTE-APP-CAP-ROUTE-05",
+    "capability_id": "APP-CAP-ROUTE-05",
+    "surface": "/card",
+    "behavior_type": "initial_render",
+    "expected_behavior": "Verified /card renders card portal",
+    "required_evidence_types": [
+      "DOM_EVIDENCE"
+    ],
+    "first_verified_at": 1791373849.822138,
+    "last_verified_at": 1791373849.830922,
+    "last_verified_cycle": 3,
+    "verification_count": 2,
+    "evidence_fingerprint": "d7b81543c4687f8b",
+    "observation_fingerprint": "0c9348d52ba29f9e",
+    "dom_capability_fingerprint": "",
+    "network_contract_fingerprint": "",
+    "status": "SATISFIED",
+    "evidence_ids": [
+      "EV-LIVE-CARD-BASE",
+      "EV-LIVE-CARD-FAIL-01",
+      "EV-LIVE-CARD-RESTORE-01"
+    ],
+    "baseline_version": "v1.0",
+    "raw_evidence_summary": {
+      "route": "/card",
+      "render": "PASS"
+    },
+    "normalized_observations": {
+      "status": "mounted"
+    }
+  }
+}

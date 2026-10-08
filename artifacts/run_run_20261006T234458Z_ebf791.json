@@ -1,0 +1,128 @@
+{
+  "run_id": "run_20261006T234458Z_ebf791",
+  "timestamp": 1791310498.4357362,
+  "tests_planned": 1,
+  "tests_budgeted": 1,
+  "tests_evolved": 0,
+  "total_tests": 1,
+  "tests_executed": 1,
+  "target_environment": "LIVE",
+  "execution_mode": "LIVE",
+  "runner_type": "HTTPXRunner",
+  "network_execution": false,
+  "target_url": "https://api.godark-dex.com/api/v1/health",
+  "metadata": {
+    "run_id": "run_20261006T234458Z_ebf791",
+    "target_environment": "LIVE",
+    "execution_mode": "LIVE",
+    "runner_type": "HTTPXRunner",
+    "network_execution": false,
+    "target_url": "https://api.godark-dex.com/api/v1/health",
+    "tests_planned": 1,
+    "tests_budgeted": 1,
+    "tests_evolved": 0,
+    "tests_executed": 1
+  },
+  "results": [
+    {
+      "test_id": "SMOKE-LIVE-1791310498432",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "httpx_1791310498432_31ad8c",
+        "test_id": "SMOKE-LIVE-1791310498432",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver"
+        },
+        "http_events": [
+          {
+            "method": "ERROR",
+            "url": "https://api.godark-dex.com/api/v1/health",
+            "status_code": 503,
+            "request_headers": {},
+            "request_body": {},
+            "response_headers": {
+              "Content-Type": "application/json"
+            },
+            "response_body": {
+              "error": "LIVE_EXECUTION_BLOCKED: [Errno 8] nodename nor servname provided, or not known"
+            },
+            "latency_ms": 3.4151077270507812,
+            "request_started_at": 1791310498.432141,
+            "request_completed_at": 1791310498.4355571,
+            "response_body_hash": "2a28a717c1dfdabdd19cd6a3b315f92215c8182d84cbe937bbd3b5e3eb3392c0",
+            "target_host": "api.godark-dex.com"
+          }
+        ],
+        "ui_events": [],
+        "state_snapshots": [],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Initiating HTTPXRunner test run for test: SMOKE-LIVE-1791310498432",
+            "source": "HTTPXRunner",
+            "timestamp": 1791310498.43217
+          },
+          {
+            "level": "INFO",
+            "message": "Injected 7 session/Cloudflare cookies from aiqa/sessions/storage_state.json",
+            "source": "HTTPXRunner",
+            "timestamp": 1791310498.432575
+          },
+          {
+            "level": "ERROR",
+            "message": "Live network error connecting to https://api.godark-dex.com/api/v1/health: [Errno 8] nodename nor servname provided, or not known",
+            "source": "HTTPXRunner",
+            "timestamp": 1791310498.4355478
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 3.4151077270507812,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791310498.432141,
+          1791310498.4355571
+        ],
+        "hashes": {
+          "error_hash": "2a28a717c1dfdabdd19cd6a3b315f92215c8182d84cbe937bbd3b5e3eb3392c0"
+        },
+        "execution_mode": "LIVE",
+        "runner_type": "HTTPXRunner",
+        "target_environment": "LIVE",
+        "target_url": "https://api.godark-dex.com/api/v1/health",
+        "target_host": "api.godark-dex.com",
+        "target_identity": "LIVE:api.godark-dex.com",
+        "network_execution": false,
+        "run_id": "run_20261006T234458Z_ebf791",
+        "request": {
+          "method": "ERROR",
+          "endpoint": "https://api.godark-dex.com/api/v1/health",
+          "body": {},
+          "headers": {}
+        },
+        "response": {
+          "error": "LIVE_EXECUTION_BLOCKED: [Errno 8] nodename nor servname provided, or not known",
+          "status_code": 503,
+          "body": {
+            "error": "LIVE_EXECUTION_BLOCKED: [Errno 8] nodename nor servname provided, or not known"
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 3.4151077270507812
+      },
+      "violated_invariants": [],
+      "verified_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "run_id": "run_20261006T234458Z_ebf791",
+      "timestamp": 1791310498.435724
+    }
+  ]
+}

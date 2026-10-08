@@ -1,0 +1,27 @@
+{
+  "run_id": "run_20261007T135919Z_221705",
+  "timestamp": 1791361760.06318,
+  "tests_planned": 0,
+  "tests_budgeted": 0,
+  "tests_evolved": 0,
+  "total_tests": 0,
+  "tests_executed": 0,
+  "target_environment": "LIVE",
+  "execution_mode": "LIVE",
+  "runner_type": "HTTPXRunner",
+  "network_execution": false,
+  "target_url": "https://api.godark-dex.com",
+  "metadata": {
+    "run_id": "run_20261007T135919Z_221705",
+    "target_environment": "LIVE",
+    "execution_mode": "LIVE",
+    "runner_type": "HTTPXRunner",
+    "network_execution": false,
+    "target_url": "https://api.godark-dex.com",
+    "tests_planned": 0,
+    "tests_budgeted": 0,
+    "tests_evolved": 0,
+    "tests_executed": 0
+  },
+  "results": []
+}

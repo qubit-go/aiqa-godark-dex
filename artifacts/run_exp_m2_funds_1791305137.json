@@ -1,0 +1,593 @@
+{
+  "run_id": "exp_m2_funds_1791305137",
+  "timestamp": 1791305137.430614,
+  "total_tests": 5,
+  "results": [
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "httpx_1791305137425",
+        "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [
+          {
+            "method": "POST",
+            "url": "/api/v1/faucet/request",
+            "status_code": 200,
+            "request_headers": {
+              "User-Agent": "AIQA-HTTPX/2.0",
+              "Accept": "application/json",
+              "Authorization": "Bearer <REDACTED>",
+              "Cookie": "cf_clearance=V8lRbnP0MhY.Z_Lm_qRFWlwLZ_.OxWCifCVd07NHztY-1791298839-1.2.1.1-3o.gT_QN3iQYymUrFO3j88.8AqKUG8BzNLhFoZaFCF8ZHJgAJRf60FzHyp4iNZfVynvCdp8s2FnhCX6RU7ROnaOmV9uqk6OgYqUIBBfCZybb_PmcDqt6EU89QkUR4yqvgqEEGYO0ie4hyAnMtfwtkgOO1eRPdyOgsOQNSOOUcvvZqTrHKrU2ffOgYSJ7pq_ISrBx5vchqniiyoUnhKmv3gnzbWwlgVxXkSALj5KeU6K9LhunI6ywD3Kw7_2DZ4W627C7GxGUJHztF6mLk7xeqKTcuQuFKneVNZnY0DiRlkk.tlzschg_f5TiS3338WVEJgJtMKb_1IcJmJ.clCJZxhyps20kOqQEioJB7VD2xuyu6k0cMIBA0HnQjnKQWUlbTGi8pV1ydl426yS1JicaJq64J5mmvTDAitU6t7Jytvm6p8_vbJ5oT1X6pXtZ5wKxfrwxDdmJ39XNKRLdfjUCpA; __cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F7XwWpZY1rTvpC; __cf_bm=qvksIKN.ACNIlwq5M.486fvlJc16SK0rWoCdXRO4F8k-1791298853.0473666-1.0.1.1-bFPEu4D1ubFMI5Wt.2uCD97JrUcVk7LlqFZRDJ.Ke5tJgCFAim8nRlcnEwpXmFODdcLJ6nCRrVZMD9Vlm0sIjzkbw.lu6QI5Q8BGtyR399pd1CUUmhmxOt6mOqnfQRwG; godark_refresh=516e15c6-ede6-4b9e-a76e-d06f884e3288; cf_clearance=4No17Vx6AL71D9aE4YpwCVKq2I3bemb3S3.x0VjYsNw-1791299054-1.2.1.1-hyD57WDGObzvv7ygwwZPREKdg6oDCerVr8ag2QA25Lappxv1VH.WeQWKHzipoO9lo6Vj9u7x0_fM3GI.ojF642vYOcGDpxxT0i.d943i04lde_Yvq4o1dnoyZD7fJIS2Vbp5TRSzAVryh8kQlZlr45Py6.uz21.hx4BSyPBZvvIWEpnYXRHfJZeq5tmJoj2fFewIgiNCAmWrLRnbVVYdb90PumlqU_vnSK_dpX9ohFZ.pjz7RPfwbeBLrOu5OpFJlLJMemQRm03NRHQ4v4.GncqDVV3Va3oM1IoRcWqDOKYb2RjKcjmk11jwkJ6tCdX4IMJULrl5ML6_MMZQWujcf9m9kB7y7UvI33anhM8WdqA; __cf_bm=YkHGZ1OCIWj7uxlsKBb_0F98TQBwo6hFGFURLy3sUnk-1791299054.087271-1.0.1.1-pa0L8q2xVCbxjKFNabomQoY_D7E45Jae5fppW_PCwwAKLk61MeM.Kweg2RCwifcRyWgjdTz5hipjQpKKr9wZYqmoJrq68VJteQG.VQKf6R5LMiO8JEckvvLyPDwraHoL; __cf_bm=XdhbyfU.BfY0131Xeq1Fiqx8ANHJzUDygXGhb16ryQo-1791299054.1126199-1.0.1.1-2WJtqvDQYJejGg4kmX.WgryGsf1XmUQQmvEdTvNe_wPC7xDsJsr9_0Lfj60ZYdxbogwDoW92PlKB48iRmn6AgQvyfqXbE5MMm0EGbjPAmh_5oHvyDtvwIcInlD_RTdXF"
+            },
+            "request_body": {},
+            "response_headers": {
+              "Content-Type": "application/json",
+              "X-Server-Time": "1791305137.426247"
+            },
+            "response_body": {
+              "status": "ok",
+              "endpoint": "/api/v1/faucet/request",
+              "timestamp": 1791305137.426255
+            },
+            "latency_ms": 0.4329681396484375
+          }
+        ],
+        "ui_events": [],
+        "state_snapshots": [
+          {
+            "entity": "engine_state",
+            "state_before": {},
+            "state_after": {},
+            "diff": {}
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Initiating HTTPX test run for test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+            "source": "HTTPXRunner",
+            "timestamp": 1791305137.42583
+          },
+          {
+            "level": "INFO",
+            "message": "Injected 7 session/Cloudflare cookies from aiqa/sessions/storage_state.json",
+            "source": "HTTPXRunner",
+            "timestamp": 1791305137.4262452
+          },
+          {
+            "level": "INFO",
+            "message": "HTTPX wire response: status=200 in 0.43ms",
+            "source": "HTTPXRunner",
+            "timestamp": 1791305137.426261
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.4329681396484375,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 1
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791305137.425823,
+          1791305137.426487
+        ],
+        "hashes": {
+          "wire_hash": "d8514906177b4df79e8854f1bc2a66f613d2198e4d94ee2fe8dd9732987a8b70"
+        },
+        "request": {
+          "method": "POST",
+          "endpoint": "/api/v1/faucet/request",
+          "body": {},
+          "headers": {
+            "User-Agent": "AIQA-HTTPX/2.0",
+            "Accept": "application/json",
+            "Authorization": "Bearer <REDACTED>",
+            "Cookie": "cf_clearance=V8lRbnP0MhY.Z_Lm_qRFWlwLZ_.OxWCifCVd07NHztY-1791298839-1.2.1.1-3o.gT_QN3iQYymUrFO3j88.8AqKUG8BzNLhFoZaFCF8ZHJgAJRf60FzHyp4iNZfVynvCdp8s2FnhCX6RU7ROnaOmV9uqk6OgYqUIBBfCZybb_PmcDqt6EU89QkUR4yqvgqEEGYO0ie4hyAnMtfwtkgOO1eRPdyOgsOQNSOOUcvvZqTrHKrU2ffOgYSJ7pq_ISrBx5vchqniiyoUnhKmv3gnzbWwlgVxXkSALj5KeU6K9LhunI6ywD3Kw7_2DZ4W627C7GxGUJHztF6mLk7xeqKTcuQuFKneVNZnY0DiRlkk.tlzschg_f5TiS3338WVEJgJtMKb_1IcJmJ.clCJZxhyps20kOqQEioJB7VD2xuyu6k0cMIBA0HnQjnKQWUlbTGi8pV1ydl426yS1JicaJq64J5mmvTDAitU6t7Jytvm6p8_vbJ5oT1X6pXtZ5wKxfrwxDdmJ39XNKRLdfjUCpA; __cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F7XwWpZY1rTvpC; __cf_bm=qvksIKN.ACNIlwq5M.486fvlJc16SK0rWoCdXRO4F8k-1791298853.0473666-1.0.1.1-bFPEu4D1ubFMI5Wt.2uCD97JrUcVk7LlqFZRDJ.Ke5tJgCFAim8nRlcnEwpXmFODdcLJ6nCRrVZMD9Vlm0sIjzkbw.lu6QI5Q8BGtyR399pd1CUUmhmxOt6mOqnfQRwG; godark_refresh=516e15c6-ede6-4b9e-a76e-d06f884e3288; cf_clearance=4No17Vx6AL71D9aE4YpwCVKq2I3bemb3S3.x0VjYsNw-1791299054-1.2.1.1-hyD57WDGObzvv7ygwwZPREKdg6oDCerVr8ag2QA25Lappxv1VH.WeQWKHzipoO9lo6Vj9u7x0_fM3GI.ojF642vYOcGDpxxT0i.d943i04lde_Yvq4o1dnoyZD7fJIS2Vbp5TRSzAVryh8kQlZlr45Py6.uz21.hx4BSyPBZvvIWEpnYXRHfJZeq5tmJoj2fFewIgiNCAmWrLRnbVVYdb90PumlqU_vnSK_dpX9ohFZ.pjz7RPfwbeBLrOu5OpFJlLJMemQRm03NRHQ4v4.GncqDVV3Va3oM1IoRcWqDOKYb2RjKcjmk11jwkJ6tCdX4IMJULrl5ML6_MMZQWujcf9m9kB7y7UvI33anhM8WdqA; __cf_bm=YkHGZ1OCIWj7uxlsKBb_0F98TQBwo6hFGFURLy3sUnk-1791299054.087271-1.0.1.1-pa0L8q2xVCbxjKFNabomQoY_D7E45Jae5fppW_PCwwAKLk61MeM.Kweg2RCwifcRyWgjdTz5hipjQpKKr9wZYqmoJrq68VJteQG.VQKf6R5LMiO8JEckvvLyPDwraHoL; __cf_bm=XdhbyfU.BfY0131Xeq1Fiqx8ANHJzUDygXGhb16ryQo-1791299054.1126199-1.0.1.1-2WJtqvDQYJejGg4kmX.WgryGsf1XmUQQmvEdTvNe_wPC7xDsJsr9_0Lfj60ZYdxbogwDoW92PlKB48iRmn6AgQvyfqXbE5MMm0EGbjPAmh_5oHvyDtvwIcInlD_RTdXF"
+          }
+        },
+        "response": {
+          "status": "ok",
+          "endpoint": "/api/v1/faucet/request",
+          "timestamp": 1791305137.426255,
+          "status_code": 200,
+          "body": {
+            "status": "ok",
+            "endpoint": "/api/v1/faucet/request",
+            "timestamp": 1791305137.426255
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.4329681396484375
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791305137.4266298
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-CONC",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "sec_exec_1791305137426",
+        "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-CONC",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "SecurityPolicy",
+          "reason": "Approved by SecurityPolicy: benign probes permitted; destructive actions absent."
+        },
+        "http_events": [
+          {
+            "method": "POST",
+            "url": "/api/v1/security/probe",
+            "status_code": 403,
+            "request_headers": {},
+            "request_body": {
+              "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-CONC",
+              "parameters": {
+                "actor": "user_a",
+                "victim": "user_b",
+                "target_resource": "orders_and_positions",
+                "probe": "access_victim_private_state",
+                "concurrency": 5,
+                "client_order_id": "cid_race_HZ-001"
+              }
+            },
+            "response_headers": {},
+            "response_body": {
+              "error": "ACCESS_DENIED",
+              "code": 1403,
+              "message": "Cannot inspect another user's positions"
+            },
+            "latency_ms": 0.03790855407714844
+          }
+        ],
+        "ui_events": [],
+        "state_snapshots": [],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Policy Gate evaluating security proposal: SEC-M2_FUNDS-AUTHZ-001-MUT-CONC",
+            "source": "SecurityRunner",
+            "timestamp": 1791305137.426673
+          },
+          {
+            "level": "INFO",
+            "message": "Policy Gate: Approved for deterministic execution.",
+            "source": "SecurityRunner",
+            "timestamp": 1791305137.4266849
+          },
+          {
+            "level": "INFO",
+            "message": "Actor user_a attempting IDOR access on victim user_b private state.",
+            "source": "SecurityRunner",
+            "timestamp": 1791305137.426688
+          },
+          {
+            "level": "INFO",
+            "message": "Engine responded with status 403 (code=1403)",
+            "source": "SecurityRunner",
+            "timestamp": 1791305137.426709
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.03790855407714844,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 1
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791305137.426671,
+          1791305137.42672
+        ],
+        "hashes": {
+          "verdict_hash": "d26eae87829adde5"
+        },
+        "request": {
+          "method": "POST",
+          "endpoint": "/api/v1/security/probe",
+          "body": {
+            "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-CONC",
+            "parameters": {
+              "actor": "user_a",
+              "victim": "user_b",
+              "target_resource": "orders_and_positions",
+              "probe": "access_victim_private_state",
+              "concurrency": 5,
+              "client_order_id": "cid_race_HZ-001"
+            }
+          },
+          "headers": {}
+        },
+        "response": {
+          "error": "ACCESS_DENIED",
+          "code": 1403,
+          "message": "Cannot inspect another user's positions",
+          "status_code": 403,
+          "body": {
+            "error": "ACCESS_DENIED",
+            "code": 1403,
+            "message": "Cannot inspect another user's positions"
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.03790855407714844
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "AUTH-INV-001",
+        "FUNDS-INV-002",
+        "FUNDS-INV-001"
+      ],
+      "judgment_reason": "Tenant isolation confirmed: access refused with HTTP 403.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791305137.426786
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "pw_exec_1791305137426",
+        "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [],
+        "ui_events": [
+          {
+            "event_type": "navigate",
+            "target_selector": "/trade",
+            "action_data": {},
+            "timestamp": 1791305137.427368,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.006198883056640625
+          },
+          {
+            "event_type": "assert_visible",
+            "target_selector": "#nav-header",
+            "action_data": {},
+            "timestamp": 1791305137.427382,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.0059604644775390625
+          }
+        ],
+        "state_snapshots": [
+          {
+            "entity": "virtual_dom",
+            "state_before": {
+              "route": "/",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              }
+            },
+            "state_after": {
+              "route": "/trade",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              },
+              "modal_open": false
+            },
+            "diff": {
+              "route_changed": true,
+              "storage_diff": {}
+            }
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Starting Playwright UI run: EXP-M2_FUNDS-001-MUT-INPU",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.4268632
+          },
+          {
+            "level": "INFO",
+            "message": "Applied pre-configured session store from aiqa/sessions/storage_state.json (51 cookies, 2 localStorage entries)",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.427341
+          },
+          {
+            "level": "INFO",
+            "message": "Navigated to URL: /trade",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.4273741
+          },
+          {
+            "level": "INFO",
+            "message": "Assert visible passed for: #nav-header",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.427387
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.5359649658203125,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [
+          "[Playwright Headless DOM Screenshot] route=/trade | layout=balanced | modal_open=False"
+        ],
+        "timestamps": [
+          1791305137.426857,
+          1791305137.427403
+        ],
+        "hashes": {
+          "dom_hash": "44d0cb7ee6c5a201c4e7ab74ae365764e16359d6e3991ddb5a602d2d20bd380a"
+        },
+        "request": {},
+        "response": {},
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.0
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791305137.427527
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-002-MUT-INPU",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "httpx_1791305137427",
+        "test_id": "EXP-M2_FUNDS-002-MUT-INPU",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [
+          {
+            "method": "GET",
+            "url": "/api/v1/funds/deposit",
+            "status_code": 400,
+            "request_headers": {
+              "User-Agent": "AIQA-HTTPX/2.0",
+              "Accept": "application/json",
+              "Authorization": "Bearer <REDACTED>",
+              "Cookie": "cf_clearance=V8lRbnP0MhY.Z_Lm_qRFWlwLZ_.OxWCifCVd07NHztY-1791298839-1.2.1.1-3o.gT_QN3iQYymUrFO3j88.8AqKUG8BzNLhFoZaFCF8ZHJgAJRf60FzHyp4iNZfVynvCdp8s2FnhCX6RU7ROnaOmV9uqk6OgYqUIBBfCZybb_PmcDqt6EU89QkUR4yqvgqEEGYO0ie4hyAnMtfwtkgOO1eRPdyOgsOQNSOOUcvvZqTrHKrU2ffOgYSJ7pq_ISrBx5vchqniiyoUnhKmv3gnzbWwlgVxXkSALj5KeU6K9LhunI6ywD3Kw7_2DZ4W627C7GxGUJHztF6mLk7xeqKTcuQuFKneVNZnY0DiRlkk.tlzschg_f5TiS3338WVEJgJtMKb_1IcJmJ.clCJZxhyps20kOqQEioJB7VD2xuyu6k0cMIBA0HnQjnKQWUlbTGi8pV1ydl426yS1JicaJq64J5mmvTDAitU6t7Jytvm6p8_vbJ5oT1X6pXtZ5wKxfrwxDdmJ39XNKRLdfjUCpA; __cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F7XwWpZY1rTvpC; __cf_bm=qvksIKN.ACNIlwq5M.486fvlJc16SK0rWoCdXRO4F8k-1791298853.0473666-1.0.1.1-bFPEu4D1ubFMI5Wt.2uCD97JrUcVk7LlqFZRDJ.Ke5tJgCFAim8nRlcnEwpXmFODdcLJ6nCRrVZMD9Vlm0sIjzkbw.lu6QI5Q8BGtyR399pd1CUUmhmxOt6mOqnfQRwG; godark_refresh=516e15c6-ede6-4b9e-a76e-d06f884e3288; cf_clearance=4No17Vx6AL71D9aE4YpwCVKq2I3bemb3S3.x0VjYsNw-1791299054-1.2.1.1-hyD57WDGObzvv7ygwwZPREKdg6oDCerVr8ag2QA25Lappxv1VH.WeQWKHzipoO9lo6Vj9u7x0_fM3GI.ojF642vYOcGDpxxT0i.d943i04lde_Yvq4o1dnoyZD7fJIS2Vbp5TRSzAVryh8kQlZlr45Py6.uz21.hx4BSyPBZvvIWEpnYXRHfJZeq5tmJoj2fFewIgiNCAmWrLRnbVVYdb90PumlqU_vnSK_dpX9ohFZ.pjz7RPfwbeBLrOu5OpFJlLJMemQRm03NRHQ4v4.GncqDVV3Va3oM1IoRcWqDOKYb2RjKcjmk11jwkJ6tCdX4IMJULrl5ML6_MMZQWujcf9m9kB7y7UvI33anhM8WdqA; __cf_bm=YkHGZ1OCIWj7uxlsKBb_0F98TQBwo6hFGFURLy3sUnk-1791299054.087271-1.0.1.1-pa0L8q2xVCbxjKFNabomQoY_D7E45Jae5fppW_PCwwAKLk61MeM.Kweg2RCwifcRyWgjdTz5hipjQpKKr9wZYqmoJrq68VJteQG.VQKf6R5LMiO8JEckvvLyPDwraHoL; __cf_bm=XdhbyfU.BfY0131Xeq1Fiqx8ANHJzUDygXGhb16ryQo-1791299054.1126199-1.0.1.1-2WJtqvDQYJejGg4kmX.WgryGsf1XmUQQmvEdTvNe_wPC7xDsJsr9_0Lfj60ZYdxbogwDoW92PlKB48iRmn6AgQvyfqXbE5MMm0EGbjPAmh_5oHvyDtvwIcInlD_RTdXF"
+            },
+            "request_body": {
+              "asset": "USDC",
+              "amount": -50.0
+            },
+            "response_headers": {
+              "Content-Type": "application/json",
+              "X-Server-Time": "1791305137.427954"
+            },
+            "response_body": {
+              "error": "INVALID_AMOUNT",
+              "message": "Amount must be positive number"
+            },
+            "latency_ms": 0.5581378936767578
+          }
+        ],
+        "ui_events": [],
+        "state_snapshots": [
+          {
+            "entity": "engine_state",
+            "state_before": {},
+            "state_after": {},
+            "diff": {}
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Initiating HTTPX test run for test: EXP-M2_FUNDS-002-MUT-INPU",
+            "source": "HTTPXRunner",
+            "timestamp": 1791305137.427563
+          },
+          {
+            "level": "INFO",
+            "message": "Injected 7 session/Cloudflare cookies from aiqa/sessions/storage_state.json",
+            "source": "HTTPXRunner",
+            "timestamp": 1791305137.427952
+          },
+          {
+            "level": "INFO",
+            "message": "HTTPX wire response: status=400 in 0.56ms",
+            "source": "HTTPXRunner",
+            "timestamp": 1791305137.428128
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.5581378936767578,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 1
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791305137.427559,
+          1791305137.42821
+        ],
+        "hashes": {
+          "wire_hash": "fb8a60070bf1f08d3a972226d26b4f857f9d7fc71facc5a7c4e0cd46ad3dac74"
+        },
+        "request": {
+          "method": "GET",
+          "endpoint": "/api/v1/funds/deposit",
+          "body": {
+            "asset": "USDC",
+            "amount": -50.0
+          },
+          "headers": {
+            "User-Agent": "AIQA-HTTPX/2.0",
+            "Accept": "application/json",
+            "Authorization": "Bearer <REDACTED>",
+            "Cookie": "cf_clearance=V8lRbnP0MhY.Z_Lm_qRFWlwLZ_.OxWCifCVd07NHztY-1791298839-1.2.1.1-3o.gT_QN3iQYymUrFO3j88.8AqKUG8BzNLhFoZaFCF8ZHJgAJRf60FzHyp4iNZfVynvCdp8s2FnhCX6RU7ROnaOmV9uqk6OgYqUIBBfCZybb_PmcDqt6EU89QkUR4yqvgqEEGYO0ie4hyAnMtfwtkgOO1eRPdyOgsOQNSOOUcvvZqTrHKrU2ffOgYSJ7pq_ISrBx5vchqniiyoUnhKmv3gnzbWwlgVxXkSALj5KeU6K9LhunI6ywD3Kw7_2DZ4W627C7GxGUJHztF6mLk7xeqKTcuQuFKneVNZnY0DiRlkk.tlzschg_f5TiS3338WVEJgJtMKb_1IcJmJ.clCJZxhyps20kOqQEioJB7VD2xuyu6k0cMIBA0HnQjnKQWUlbTGi8pV1ydl426yS1JicaJq64J5mmvTDAitU6t7Jytvm6p8_vbJ5oT1X6pXtZ5wKxfrwxDdmJ39XNKRLdfjUCpA; __cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F7XwWpZY1rTvpC; __cf_bm=qvksIKN.ACNIlwq5M.486fvlJc16SK0rWoCdXRO4F8k-1791298853.0473666-1.0.1.1-bFPEu4D1ubFMI5Wt.2uCD97JrUcVk7LlqFZRDJ.Ke5tJgCFAim8nRlcnEwpXmFODdcLJ6nCRrVZMD9Vlm0sIjzkbw.lu6QI5Q8BGtyR399pd1CUUmhmxOt6mOqnfQRwG; godark_refresh=516e15c6-ede6-4b9e-a76e-d06f884e3288; cf_clearance=4No17Vx6AL71D9aE4YpwCVKq2I3bemb3S3.x0VjYsNw-1791299054-1.2.1.1-hyD57WDGObzvv7ygwwZPREKdg6oDCerVr8ag2QA25Lappxv1VH.WeQWKHzipoO9lo6Vj9u7x0_fM3GI.ojF642vYOcGDpxxT0i.d943i04lde_Yvq4o1dnoyZD7fJIS2Vbp5TRSzAVryh8kQlZlr45Py6.uz21.hx4BSyPBZvvIWEpnYXRHfJZeq5tmJoj2fFewIgiNCAmWrLRnbVVYdb90PumlqU_vnSK_dpX9ohFZ.pjz7RPfwbeBLrOu5OpFJlLJMemQRm03NRHQ4v4.GncqDVV3Va3oM1IoRcWqDOKYb2RjKcjmk11jwkJ6tCdX4IMJULrl5ML6_MMZQWujcf9m9kB7y7UvI33anhM8WdqA; __cf_bm=YkHGZ1OCIWj7uxlsKBb_0F98TQBwo6hFGFURLy3sUnk-1791299054.087271-1.0.1.1-pa0L8q2xVCbxjKFNabomQoY_D7E45Jae5fppW_PCwwAKLk61MeM.Kweg2RCwifcRyWgjdTz5hipjQpKKr9wZYqmoJrq68VJteQG.VQKf6R5LMiO8JEckvvLyPDwraHoL; __cf_bm=XdhbyfU.BfY0131Xeq1Fiqx8ANHJzUDygXGhb16ryQo-1791299054.1126199-1.0.1.1-2WJtqvDQYJejGg4kmX.WgryGsf1XmUQQmvEdTvNe_wPC7xDsJsr9_0Lfj60ZYdxbogwDoW92PlKB48iRmn6AgQvyfqXbE5MMm0EGbjPAmh_5oHvyDtvwIcInlD_RTdXF"
+          }
+        },
+        "response": {
+          "error": "INVALID_AMOUNT",
+          "message": "Amount must be positive number",
+          "status_code": 400,
+          "body": {
+            "error": "INVALID_AMOUNT",
+            "message": "Amount must be positive number"
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.5581378936767578
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Input validation rejected payload cleanly with HTTP 400.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791305137.428349
+    },
+    {
+      "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "pw_exec_1791305137428",
+        "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [],
+        "ui_events": [
+          {
+            "event_type": "navigate",
+            "target_selector": "/trade",
+            "action_data": {},
+            "timestamp": 1791305137.42986,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.010013580322265625
+          },
+          {
+            "event_type": "assert_visible",
+            "target_selector": "#nav-header",
+            "action_data": {},
+            "timestamp": 1791305137.429879,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.0069141387939453125
+          }
+        ],
+        "state_snapshots": [
+          {
+            "entity": "virtual_dom",
+            "state_before": {
+              "route": "/",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              }
+            },
+            "state_after": {
+              "route": "/trade",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              },
+              "modal_open": false
+            },
+            "diff": {
+              "route_changed": true,
+              "storage_diff": {}
+            }
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Starting Playwright UI run: REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.4284632
+          },
+          {
+            "level": "INFO",
+            "message": "Applied pre-configured session store from aiqa/sessions/storage_state.json (51 cookies, 2 localStorage entries)",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.429798
+          },
+          {
+            "level": "INFO",
+            "message": "Navigated to URL: /trade",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.4298692
+          },
+          {
+            "level": "INFO",
+            "message": "Assert visible passed for: #nav-header",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791305137.429885
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 1.447916030883789,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [
+          "[Playwright Headless DOM Screenshot] route=/trade | layout=balanced | modal_open=False"
+        ],
+        "timestamps": [
+          1791305137.428448,
+          1791305137.429915
+        ],
+        "hashes": {
+          "dom_hash": "44d0cb7ee6c5a201c4e7ab74ae365764e16359d6e3991ddb5a602d2d20bd380a"
+        },
+        "request": {},
+        "response": {},
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.0
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "REL-INV-001",
+        "FUNDS-INV-002",
+        "FUNDS-INV-001"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791305137.430138
+    }
+  ]
+}

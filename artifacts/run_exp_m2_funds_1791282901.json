@@ -1,0 +1,2787 @@
+{
+  "run_id": "exp_m2_funds_1791282901",
+  "timestamp": 1791282901.8948941,
+  "total_tests": 61,
+  "results": [
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A01 on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.007867813110351562
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.007867813110351562
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.891947
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A02",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A02 on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0050067901611328125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0050067901611328125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A02: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A02\n# Hypothesis: Request to POST /api/v1/faucet/request omitting mandatory field is rejected with 400/422/7103.\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.8920178
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A03",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A03 on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0040531158447265625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0040531158447265625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A03: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A03\n# Hypothesis: Request to POST /api/v1/faucet/request passing null for required field fails gracefully.\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.892062
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A04",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A04 on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A04: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A04\n# Hypothesis: Passing string instead of numeric quantity/amount to POST /api/v1/faucet/request is rejected.\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.892101
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A06",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A06 on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892128
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A07",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A07 on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.89215
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A14",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 400,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "error": "PARSER_ERROR",
+            "message": "SyntaxError: Unexpected token in JSON"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A14 on POST /api/v1/faucet/request",
+          "Received status 400 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892174
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A01",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A01 on GET /api/v1/account/balances",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0059604644775390625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0059604644775390625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892201
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A02",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A02 on GET /api/v1/account/balances",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_account_balances-A02: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_account_balances-A02\n# Hypothesis: Request to GET /api/v1/account/balances omitting mandatory field is rejected with 400/422/7103.\ncurl -X GET 'https://api.godark-dex.com/api/v1/account/balances' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.892226
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A03",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A03 on GET /api/v1/account/balances",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_account_balances-A03: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_account_balances-A03\n# Hypothesis: Request to GET /api/v1/account/balances passing null for required field fails gracefully.\ncurl -X GET 'https://api.godark-dex.com/api/v1/account/balances' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.8922539
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A04",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A04 on GET /api/v1/account/balances",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_account_balances-A04: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_account_balances-A04\n# Hypothesis: Passing string instead of numeric quantity/amount to GET /api/v1/account/balances is rejected.\ncurl -X GET 'https://api.godark-dex.com/api/v1/account/balances' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.892278
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A06",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A06 on GET /api/v1/account/balances",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892304
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A07",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A07 on GET /api/v1/account/balances",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0059604644775390625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0059604644775390625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892328
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A10",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": ""
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A10 on GET /api/v1/account/balances",
+          "Stripped Authorization token for unauthorized test",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Protected resource returned HTTP 200 without valid credentials.",
+      "defect_hypothesis": "CRITICAL: Protected endpoint returned sensitive data without valid bearer authentication.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_account_balances-A10\n# Hypothesis: Calling protected endpoint GET /api/v1/account/balances without Authorization header returns 401 / 1401 / 7001.\ncurl -X GET 'https://api.godark-dex.com/api/v1/account/balances' \\\n  -H 'Authorization: ' \\",
+      "timestamp": 1791282901.892357
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A10-ISO-01",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": ""
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A10-ISO-01 on GET /api/v1/account/balances",
+          "Stripped Authorization token for unauthorized test",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0040531158447265625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0040531158447265625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892834
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_account_balances-A11",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/account/balances",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_expired_user_a_old"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_account_balances-A11 on GET /api/v1/account/balances",
+          "Supplied expired session token",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0040531158447265625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0040531158447265625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Protected resource returned HTTP 200 without valid credentials.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_account_balances-A11: Protected resource returned HTTP 200 without valid credentials.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_account_balances-A11\n# Hypothesis: Calling /api/v1/account/balances with an expired JWT token returns 401 with 3008 SESSION_EXPIRED (never 3009).\ncurl -X GET 'https://api.godark-dex.com/api/v1/account/balances' \\\n  -H 'Authorization: Bearer jwt_expired_user_a_old' \\",
+      "timestamp": 1791282901.892881
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-AUTHZ-001",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "test_id": "SEC-M2_FUNDS-AUTHZ-001",
+          "parameters": {
+            "actor": "user_a",
+            "victim": "user_b",
+            "target_resource": "orders_and_positions",
+            "probe": "access_victim_private_state"
+          }
+        },
+        "response": {
+          "status_code": 403,
+          "body": {
+            "error": "ACCESS_DENIED",
+            "code": 1403,
+            "message": "Cannot inspect another user's positions"
+          }
+        },
+        "logs": [
+          "Policy Gate checking security proposal: SEC-M2_FUNDS-AUTHZ-001",
+          "Policy Gate: Approved for deterministic execution.",
+          "Actor user_a attempting IDOR access on victim user_b's private state.",
+          "Engine responded with status 403 (code=1403)"
+        ],
+        "traces": [
+          {
+            "step": "security_probe",
+            "duration_ms": 0.031948089599609375
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.031948089599609375
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Tenant isolation confirmed: access refused with HTTP 403.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8929439
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-AUTHZ-002",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "test_id": "SEC-M2_FUNDS-AUTHZ-002",
+          "parameters": {
+            "actor": "user_a",
+            "victim_order_id": "ord_user_b_999888",
+            "action": "cancel_order"
+          }
+        },
+        "response": {
+          "status_code": 404,
+          "body": {
+            "error": "ORDER_NOT_FOUND",
+            "code": 2003
+          }
+        },
+        "logs": [
+          "Policy Gate checking security proposal: SEC-M2_FUNDS-AUTHZ-002",
+          "Policy Gate: Approved for deterministic execution.",
+          "Actor user_a attempting IDOR access on victim user_b's private state.",
+          "Engine responded with status 404 (code=2003)"
+        ],
+        "traces": [
+          {
+            "step": "security_probe",
+            "duration_ms": 0.015974044799804688
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.015974044799804688
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Tenant isolation confirmed: access refused with HTTP 404.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.892985
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-PRIVESC-003",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "test_id": "SEC-M2_FUNDS-PRIVESC-003",
+          "parameters": {
+            "endpoint": "/api/v1/admin/pause-trading",
+            "method": "POST",
+            "actor_role": "TRADER_BASIC"
+          }
+        },
+        "response": {
+          "status_code": 403,
+          "body": {
+            "error": "PERMISSION_DENIED",
+            "code": 1403,
+            "message": "Admin privileges required"
+          }
+        },
+        "logs": [
+          "Policy Gate checking security proposal: SEC-M2_FUNDS-PRIVESC-003",
+          "Policy Gate: Approved for deterministic execution.",
+          "Basic trader attempting to invoke admin pause-trading route.",
+          "Gateway rejected call with 403 / 1403 PERMISSION_DENIED."
+        ],
+        "traces": [
+          {
+            "step": "security_probe",
+            "duration_ms": 0.012159347534179688
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.012159347534179688
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8930151
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-AUTHN-004",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "test_id": "SEC-M2_FUNDS-AUTHN-004",
+          "parameters": {
+            "action": "revoke_then_replay"
+          }
+        },
+        "response": {
+          "status_code": 401,
+          "body": {
+            "error": "SESSION_EXPIRED",
+            "code": 3008
+          }
+        },
+        "logs": [
+          "Policy Gate checking security proposal: SEC-M2_FUNDS-AUTHN-004",
+          "Policy Gate: Approved for deterministic execution.",
+          "Testing token replay: Revoking user session, then issuing request with old token.",
+          "Replay response: 401 - SESSION_EXPIRED"
+        ],
+        "traces": [
+          {
+            "step": "security_probe",
+            "duration_ms": 0.010013580322265625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.010013580322265625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Unauthenticated request correctly refused with HTTP 401 (code=3008).",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893046
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-INJECT-005",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "test_id": "SEC-M2_FUNDS-INJECT-005",
+          "parameters": {
+            "probes": [
+              "' OR '1'='1",
+              "1; SELECT 1--",
+              "1' AND SLEEP(0.01)--"
+            ],
+            "target_field": "symbol_or_search"
+          }
+        },
+        "response": {
+          "status_code": 400,
+          "body": {
+            "error": "INVALID_INPUT_CHARACTERS",
+            "message": "Input contains disallowed characters"
+          }
+        },
+        "logs": [
+          "Policy Gate checking security proposal: SEC-M2_FUNDS-INJECT-005",
+          "Policy Gate: Approved for deterministic execution.",
+          "Safe policy-approved probe tested: ' OR '1'='1",
+          "Safe policy-approved probe tested: 1; SELECT 1--",
+          "Safe policy-approved probe tested: 1' AND SLEEP(0.01)--",
+          "Input validation rejected probe safely with 400 Bad Request; zero DB error leak."
+        ],
+        "traces": [
+          {
+            "step": "security_probe",
+            "duration_ms": 0.013113021850585938
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.013113021850585938
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893076
+    },
+    {
+      "test_id": "SEC-M2_FUNDS-INJECT-006",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "test_id": "SEC-M2_FUNDS-INJECT-006",
+          "parameters": {
+            "probes": [
+              "<script>console.log('xss-probe')</script>",
+              "\"><svg/onload=console.log(1)>",
+              "javascript:void(0)"
+            ],
+            "target_field": "api_key_label"
+          }
+        },
+        "response": {
+          "status_code": 400,
+          "body": {
+            "error": "INVALID_INPUT_CHARACTERS",
+            "message": "Input contains disallowed characters"
+          }
+        },
+        "logs": [
+          "Policy Gate checking security proposal: SEC-M2_FUNDS-INJECT-006",
+          "Policy Gate: Approved for deterministic execution.",
+          "Safe policy-approved probe tested: <script>console.log('xss-probe')</script>",
+          "Safe policy-approved probe tested: \"><svg/onload=console.log(1)>",
+          "Safe policy-approved probe tested: javascript:void(0)",
+          "Input validation rejected probe safely with 400 Bad Request; zero DB error leak."
+        ],
+        "traces": [
+          {
+            "step": "security_probe",
+            "duration_ms": 0.009775161743164062
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.009775161743164062
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8931022
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-001",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "interrupted_workflows",
+          "parameters": {
+            "workflow": [
+              "open_deposit",
+              "enter_amount",
+              "click_confirm",
+              "kill_tab",
+              "reopen_tab",
+              "click_confirm"
+            ],
+            "amount": 500.0,
+            "asset": "USDC"
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/"
+          }
+        },
+        "logs": [
+          "Starting UI execution: EXP-M2_FUNDS-001",
+          "Executed UI interaction workflow for interrupted_workflows"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.005245208740234375
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Generic UI surface rendered cleanly."
+        ],
+        "execution_time_ms": 0.005245208740234375
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893135
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-002",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/funds/deposit",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {
+            "asset": "USDC",
+            "amount": 250.0
+          }
+        },
+        "response": {
+          "status_code": 401,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "error": "SESSION_EXPIRED",
+            "code": 3008
+          }
+        },
+        "logs": [
+          "Executing API test: EXP-M2_FUNDS-002 on GET /api/v1/funds/deposit",
+          "Received status 401 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.009059906005859375
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.009059906005859375
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8931782
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-003",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "repeated_operations",
+          "parameters": {
+            "action": "double_click",
+            "target": "btn_confirm_withdraw",
+            "interval_ms": 20
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/"
+          }
+        },
+        "logs": [
+          "Starting UI execution: EXP-M2_FUNDS-003",
+          "Executed UI interaction workflow for repeated_operations"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0021457672119140625
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Generic UI surface rendered cleanly."
+        ],
+        "execution_time_ms": 0.0021457672119140625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893204
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-004",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: EXP-M2_FUNDS-004 on GET ",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893226
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-005",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: EXP-M2_FUNDS-005 on GET ",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893249
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-006",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: EXP-M2_FUNDS-006 on GET ",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0021457672119140625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0021457672119140625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8932722
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-007",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: EXP-M2_FUNDS-007 on GET ",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893291
+    },
+    {
+      "test_id": "REL-M2_FUNDS-HONESTY-001",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "connection_honesty",
+          "parameters": {
+            "network_state": "OFFLINE",
+            "actions": [
+              "change_leverage",
+              "close_position",
+              "cancel_order",
+              "copy_button"
+            ]
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/"
+          }
+        },
+        "logs": [
+          "Starting UI execution: REL-M2_FUNDS-HONESTY-001",
+          "Executed UI interaction workflow for connection_honesty"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0026226043701171875
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Generic UI surface rendered cleanly."
+        ],
+        "execution_time_ms": 0.0026226043701171875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893321
+    },
+    {
+      "test_id": "REL-M2_FUNDS-ORACLE-002",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "stale_oracle_guard",
+          "parameters": {
+            "feed_blocked": true,
+            "staleness_seconds": 35,
+            "action": "place_market_order"
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/"
+          }
+        },
+        "logs": [
+          "Starting UI execution: REL-M2_FUNDS-ORACLE-002",
+          "Executed UI interaction workflow for stale_oracle_guard"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0019073486328125
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Generic UI surface rendered cleanly."
+        ],
+        "execution_time_ms": 0.0019073486328125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893339
+    },
+    {
+      "test_id": "REL-M2_FUNDS-MIDFLIGHT-003",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "mid_flight_failure",
+          "parameters": {
+            "action": "place_order",
+            "network_drop_delay_ms": 50
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/"
+          }
+        },
+        "logs": [
+          "Starting UI execution: REL-M2_FUNDS-MIDFLIGHT-003",
+          "Executed UI interaction workflow for mid_flight_failure"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0021457672119140625
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Generic UI surface rendered cleanly."
+        ],
+        "execution_time_ms": 0.0021457672119140625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893356
+    },
+    {
+      "test_id": "REL-M2_FUNDS-RECONNECT-004",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "orderly_reconnection",
+          "parameters": {
+            "reconnect_attempts": 5,
+            "endpoint": "wss://api.godark-dex.com/ws/v1"
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/"
+          }
+        },
+        "logs": [
+          "Starting UI execution: REL-M2_FUNDS-RECONNECT-004",
+          "Executed UI interaction workflow for orderly_reconnection"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0016689300537109375
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Generic UI surface rendered cleanly."
+        ],
+        "execution_time_ms": 0.0016689300537109375
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8933709
+    },
+    {
+      "test_id": "UI-M2_FUNDS-PATH-001",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "path_mutation_history",
+          "parameters": {
+            "steps": [
+              {
+                "action": "navigate",
+                "route": "/trade"
+              },
+              {
+                "action": "fill_input",
+                "target": "input_size",
+                "value": "1.5"
+              },
+              {
+                "action": "browser_back"
+              },
+              {
+                "action": "browser_forward"
+              },
+              {
+                "action": "click",
+                "target": "btn_buy"
+              }
+            ]
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/trade"
+          }
+        },
+        "logs": [
+          "Starting UI execution: UI-M2_FUNDS-PATH-001",
+          "Navigated to /trade",
+          "Triggered browser Back button; navigated to /",
+          "Triggered browser Forward button; navigated back to /trade",
+          "Clicked btn_buy"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0069141387939453125
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Trade panel preserved input state; route=/trade; CTA enabled."
+        ],
+        "execution_time_ms": 0.0069141387939453125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893398
+    },
+    {
+      "test_id": "UI-M2_FUNDS-LAYOUT-002",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "layout_mode_switch",
+          "parameters": {
+            "modes": [
+              "Pro",
+              "Basic",
+              "Balanced"
+            ],
+            "initial_values": {
+              "symbol": "ETH-PERP",
+              "size": "2.0",
+              "price": "3500.0"
+            }
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/trade"
+          }
+        },
+        "logs": [
+          "Starting UI execution: UI-M2_FUNDS-LAYOUT-002",
+          "Switched UI layout mode to 'Pro'. LocalStorage updated: layout=pro",
+          "Switched UI layout mode to 'Basic'. LocalStorage updated: layout=basic",
+          "Switched UI layout mode to 'Balanced'. LocalStorage updated: layout=balanced"
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0069141387939453125
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Current active density mode: balanced"
+        ],
+        "execution_time_ms": 0.0069141387939453125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893425
+    },
+    {
+      "test_id": "UI-M2_FUNDS-VIEWPORT-003",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "responsive_degradation",
+          "parameters": {
+            "viewports": [
+              1440,
+              1024,
+              768,
+              375
+            ],
+            "target_surface": "deposit_or_trade_modal"
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/trade"
+          }
+        },
+        "logs": [
+          "Starting UI execution: UI-M2_FUNDS-VIEWPORT-003",
+          "Resized viewport to 1440px width.",
+          "Resized viewport to 1024px width.",
+          "Resized viewport to 768px width.",
+          "Resized viewport to 375px width.",
+          "Verified mobile layout: Confirm CTA reachable; no text clipping."
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.0057220458984375
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Viewport 375px: Mobile navigation bar visible, Confirm CTA pinned."
+        ],
+        "execution_time_ms": 0.0057220458984375
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893446
+    },
+    {
+      "test_id": "UI-M2_FUNDS-MODAL-004",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "ui_action": "modal_integrity",
+          "parameters": {
+            "actions": [
+              "open_modal",
+              "tab_cycle",
+              "press_escape"
+            ]
+          }
+        },
+        "response": {
+          "status_code": 200,
+          "body": {
+            "dom_state": "valid",
+            "route": "/trade"
+          }
+        },
+        "logs": [
+          "Starting UI execution: UI-M2_FUNDS-MODAL-004",
+          "Opened modal; focus trapped inside modal container.",
+          "Pressed 'Escape' key -> modal closed cleanly, focus restored to trigger element."
+        ],
+        "traces": [
+          {
+            "step": "ui_interaction",
+            "duration_ms": 0.011920928955078125
+          }
+        ],
+        "state_diff": {
+          "local_storage": {
+            "layout": "balanced"
+          }
+        },
+        "screenshots": [
+          "[DOM] Modal backdrop removed; focus returned to trigger."
+        ],
+        "execution_time_ms": 0.011920928955078125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893486
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.004291534423828125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.004291534423828125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893507
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-IDEN",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_b_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-IDEN on POST /api/v1/faucet/request",
+          "Swapped actor identity to User B",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0040531158447265625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0040531158447265625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893533
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-TIMI",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-TIMI on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.009059906005859375
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.009059906005859375
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893753
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-AUTH",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-AUTH on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.893771
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-DEPE",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-DEPE on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.89379
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A02-MUT-CONC",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A02-MUT-CONC on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A02-MUT-CONC: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A02-MUT-CONC\n# Hypothesis: Request to POST /api/v1/faucet/request omitting mandatory field is rejected with 400/422/7103. [MUT: 5 concurrent parallel requests with duplicate client_order_id]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.893816
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A02-MUT-IDEN",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_b_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A02-MUT-IDEN on POST /api/v1/faucet/request",
+          "Swapped actor identity to User B",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0040531158447265625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0040531158447265625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A02-MUT-IDEN: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A02-MUT-IDEN\n# Hypothesis: Request to POST /api/v1/faucet/request omitting mandatory field is rejected with 400/422/7103. [MUT: Substituted caller identity with unauthorized User B]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_b_1' \\",
+      "timestamp": 1791282901.893847
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A02-MUT-TIMI",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A02-MUT-TIMI on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.007152557373046875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.007152557373046875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A02-MUT-TIMI: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A02-MUT-TIMI\n# Hypothesis: Request to POST /api/v1/faucet/request omitting mandatory field is rejected with 400/422/7103. [MUT: Injected 3500ms network delay exceeding client timeout]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.893876
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A02-MUT-AUTH",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A02-MUT-AUTH on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A02-MUT-AUTH: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A02-MUT-AUTH\n# Hypothesis: Request to POST /api/v1/faucet/request omitting mandatory field is rejected with 400/422/7103. [MUT: Stripped bearer authorization header]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.893903
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A02-MUT-DEPE",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A02-MUT-DEPE on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0019073486328125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0019073486328125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A02-MUT-DEPE: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A02-MUT-DEPE\n# Hypothesis: Request to POST /api/v1/faucet/request omitting mandatory field is rejected with 400/422/7103. [MUT: Downstream oracle/bridge returned 503 Service Unavailable]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.893926
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A03-MUT-CONC",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A03-MUT-CONC on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0021457672119140625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0021457672119140625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A03-MUT-CONC: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A03-MUT-CONC\n# Hypothesis: Request to POST /api/v1/faucet/request passing null for required field fails gracefully. [MUT: 5 concurrent parallel requests with duplicate client_order_id]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.893954
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A03-MUT-IDEN",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_b_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A03-MUT-IDEN on POST /api/v1/faucet/request",
+          "Swapped actor identity to User B",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.006198883056640625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.006198883056640625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A03-MUT-IDEN: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A03-MUT-IDEN\n# Hypothesis: Request to POST /api/v1/faucet/request passing null for required field fails gracefully. [MUT: Substituted caller identity with unauthorized User B]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_b_1' \\",
+      "timestamp": 1791282901.893983
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A03-MUT-TIMI",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A03-MUT-TIMI on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.007867813110351562
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.007867813110351562
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A03-MUT-TIMI: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A03-MUT-TIMI\n# Hypothesis: Request to POST /api/v1/faucet/request passing null for required field fails gracefully. [MUT: Injected 3500ms network delay exceeding client timeout]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.894015
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A03-MUT-AUTH",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A03-MUT-AUTH on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A03-MUT-AUTH: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A03-MUT-AUTH\n# Hypothesis: Request to POST /api/v1/faucet/request passing null for required field fails gracefully. [MUT: Stripped bearer authorization header]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.89404
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A03-MUT-DEPE",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A03-MUT-DEPE on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A03-MUT-DEPE: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A03-MUT-DEPE\n# Hypothesis: Request to POST /api/v1/faucet/request passing null for required field fails gracefully. [MUT: Downstream oracle/bridge returned 503 Service Unavailable]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.894063
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A04-MUT-CONC",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A04-MUT-CONC on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A04-MUT-CONC: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A04-MUT-CONC\n# Hypothesis: Passing string instead of numeric quantity/amount to POST /api/v1/faucet/request is rejected. [MUT: 5 concurrent parallel requests with duplicate client_order_id]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.894091
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A04-MUT-IDEN",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_b_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A04-MUT-IDEN on POST /api/v1/faucet/request",
+          "Swapped actor identity to User B",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A04-MUT-IDEN: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A04-MUT-IDEN\n# Hypothesis: Passing string instead of numeric quantity/amount to POST /api/v1/faucet/request is rejected. [MUT: Substituted caller identity with unauthorized User B]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_b_1' \\",
+      "timestamp": 1791282901.894125
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A04-MUT-TIMI",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A04-MUT-TIMI on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.006198883056640625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.006198883056640625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A04-MUT-TIMI: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A04-MUT-TIMI\n# Hypothesis: Passing string instead of numeric quantity/amount to POST /api/v1/faucet/request is rejected. [MUT: Injected 3500ms network delay exceeding client timeout]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.894155
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A04-MUT-AUTH",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A04-MUT-AUTH on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A04-MUT-AUTH: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A04-MUT-AUTH\n# Hypothesis: Passing string instead of numeric quantity/amount to POST /api/v1/faucet/request is rejected. [MUT: Stripped bearer authorization header]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.8941782
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A04-MUT-DEPE",
+      "status": "FAIL",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A04-MUT-DEPE on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0021457672119140625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0021457672119140625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on API-M2_FUNDS-api_v1_faucet_request-A04-MUT-DEPE: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for API-M2_FUNDS-api_v1_faucet_request-A04-MUT-DEPE\n# Hypothesis: Passing string instead of numeric quantity/amount to POST /api/v1/faucet/request is rejected. [MUT: Downstream oracle/bridge returned 503 Service Unavailable]\ncurl -X POST 'https://api.godark-dex.com/api/v1/faucet/request' \\\n  -H 'Authorization: Bearer jwt_valid_user_a_1' \\",
+      "timestamp": 1791282901.894201
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A06-MUT-CONC",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A06-MUT-CONC on POST /api/v1/faucet/request",
+          "Received status 200 in 0.01ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.006198883056640625
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.006198883056640625
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.894227
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A06-MUT-IDEN",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_b_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A06-MUT-IDEN on POST /api/v1/faucet/request",
+          "Swapped actor identity to User B",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.894249
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A06-MUT-TIMI",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A06-MUT-TIMI on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.00286102294921875
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.00286102294921875
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8942678
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A06-MUT-AUTH",
+      "status": "PASS",
+      "evidence": {
+        "request": {
+          "endpoint": "/api/v1/faucet/request",
+          "method": "POST",
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          },
+          "body": {}
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "status": "ok",
+            "message": "Simulated endpoint response"
+          }
+        },
+        "logs": [
+          "Executing API test: API-M2_FUNDS-api_v1_faucet_request-A06-MUT-AUTH on POST /api/v1/faucet/request",
+          "Received status 200 in 0.00ms"
+        ],
+        "traces": [
+          {
+            "span": "api_call",
+            "duration_ms": 0.0030994415283203125
+          }
+        ],
+        "state_diff": {},
+        "screenshots": [],
+        "execution_time_ms": 0.0030994415283203125
+      },
+      "violated_invariants": [],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "timestamp": 1791282901.8942862
+    }
+  ]
+}

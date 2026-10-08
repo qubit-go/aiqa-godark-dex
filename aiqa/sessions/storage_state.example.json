@@ -1,0 +1,51 @@
+{
+  "cookies": [
+    {
+      "name": "godark_session",
+      "value": "sample_session_token_replace_with_actual",
+      "domain": ".godark-dex.com",
+      "path": "/",
+      "expires": 1799999999,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "cf_clearance",
+      "value": "sample_cf_clearance_token_replace_with_actual",
+      "domain": ".godark-dex.com",
+      "path": "/",
+      "expires": 1799999999,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://app.godark-dex.com",
+      "localStorage": [
+        {
+          "name": "dynamic_authentication_token",
+          "value": "jwt_test_account_token_here"
+        },
+        {
+          "name": "dynamic_minified_user",
+          "value": "{\"userId\":\"usr_test_123\",\"environmentId\":\"live\"}"
+        },
+        {
+          "name": "wallet_address",
+          "value": "0x71Ca1F9...test_wallet"
+        },
+        {
+          "name": "theme",
+          "value": "dark"
+        },
+        {
+          "name": "layout",
+          "value": "balanced"
+        }
+      ]
+    }
+  ]
+}

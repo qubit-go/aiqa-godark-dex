@@ -1,0 +1,1464 @@
+{
+  "run_id": "run_20261007T174158Z_d3e463",
+  "timestamp": 1791375118.927493,
+  "tests_planned": 5,
+  "tests_budgeted": 5,
+  "tests_evolved": 1,
+  "total_tests": 6,
+  "tests_executed": 6,
+  "target_environment": "SIMULATION",
+  "execution_mode": "SIMULATION",
+  "runner_type": "SimulationRunner",
+  "network_execution": false,
+  "target_url": "",
+  "metadata": {
+    "run_id": "run_20261007T174158Z_d3e463",
+    "target_environment": "SIMULATION",
+    "execution_mode": "SIMULATION",
+    "runner_type": "SimulationRunner",
+    "network_execution": false,
+    "target_url": "",
+    "tests_planned": 5,
+    "tests_budgeted": 5,
+    "tests_evolved": 1,
+    "tests_executed": 5
+  },
+  "results": [
+    {
+      "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "sec_exec_1791375118920",
+        "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "SecurityPolicy",
+          "reason": "Approved by SecurityPolicy: benign probes permitted; destructive actions absent."
+        },
+        "http_events": [
+          {
+            "method": "POST",
+            "url": "/api/v1/security/probe",
+            "status_code": 403,
+            "request_headers": {},
+            "request_body": {
+              "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+              "parameters": {
+                "actor": "user_a",
+                "victim": "user_b",
+                "target_resource": "orders_and_positions",
+                "probe": "access_victim_private_state",
+                "delay_ms": 3500
+              }
+            },
+            "response_headers": {},
+            "response_body": {
+              "error": "ACCESS_DENIED",
+              "code": 1403,
+              "message": "Cannot inspect another user's positions"
+            },
+            "latency_ms": 0.030994415283203125,
+            "request_started_at": 0.0,
+            "request_completed_at": 0.0,
+            "response_body_hash": "",
+            "target_host": ""
+          }
+        ],
+        "ui_events": [],
+        "cross_layer_trace": [],
+        "state_snapshots": [],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Policy Gate evaluating security proposal: SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+            "source": "SecurityRunner",
+            "timestamp": 1791375118.9207091
+          },
+          {
+            "level": "INFO",
+            "message": "Policy Gate: Approved for deterministic execution.",
+            "source": "SecurityRunner",
+            "timestamp": 1791375118.920716
+          },
+          {
+            "level": "INFO",
+            "message": "Actor user_a attempting IDOR access on victim user_b private state.",
+            "source": "SecurityRunner",
+            "timestamp": 1791375118.9207199
+          },
+          {
+            "level": "INFO",
+            "message": "Engine responded with status 403 (code=1403)",
+            "source": "SecurityRunner",
+            "timestamp": 1791375118.920736
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.030994415283203125,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 1
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791375118.920705,
+          1791375118.920748
+        ],
+        "hashes": {
+          "verdict_hash": "d26eae87829adde5"
+        },
+        "execution_mode": "SIMULATION",
+        "runner_type": "SimulationRunner",
+        "target_environment": "SIMULATION",
+        "target_url": "",
+        "target_host": "",
+        "target_identity": "",
+        "network_execution": false,
+        "run_id": "run_20261007T174158Z_d3e463",
+        "fault_injection": false,
+        "fault_source": "",
+        "request": {
+          "method": "POST",
+          "endpoint": "/api/v1/security/probe",
+          "body": {
+            "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+            "parameters": {
+              "actor": "user_a",
+              "victim": "user_b",
+              "target_resource": "orders_and_positions",
+              "probe": "access_victim_private_state",
+              "delay_ms": 3500
+            }
+          },
+          "headers": {}
+        },
+        "response": {
+          "error": "ACCESS_DENIED",
+          "code": 1403,
+          "message": "Cannot inspect another user's positions",
+          "status_code": 403,
+          "body": {
+            "error": "ACCESS_DENIED",
+            "code": 1403,
+            "message": "Cannot inspect another user's positions"
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.030994415283203125,
+        "dom_evidence": [],
+        "network_evidence": [
+          {
+            "evidence_id": "ev_net_SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI_01",
+            "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+            "timestamp": 1791375118.920705,
+            "source": "NETWORK",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "direction": "RESPONSE",
+            "method": "POST",
+            "url": "/api/v1/security/probe",
+            "path": "/api/v1/security/probe",
+            "status_code": 403,
+            "status_text": "",
+            "request_headers": {},
+            "response_headers": {},
+            "request_body": {
+              "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+              "parameters": {
+                "actor": "user_a",
+                "victim": "user_b",
+                "target_resource": "orders_and_positions",
+                "probe": "access_victim_private_state",
+                "delay_ms": 3500
+              }
+            },
+            "response_body": {
+              "error": "ACCESS_DENIED",
+              "code": 1403,
+              "message": "Cannot inspect another user's positions"
+            },
+            "latency_ms": 0.030994415283203125,
+            "target_host": "",
+            "is_mutation": false
+          }
+        ],
+        "screenshot_evidence": [],
+        "route_evidence": [
+          {
+            "evidence_id": "ev_route_SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI_01",
+            "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+            "timestamp": 1791375118.920705,
+            "source": "ROUTE",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "url": "",
+            "origin": "",
+            "pathname": "",
+            "hash_route": "",
+            "query_params": {},
+            "transition_type": "INIT",
+            "title": "GoDark DEX"
+          }
+        ],
+        "session_evidence": [
+          {
+            "evidence_id": "ev_sess_SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI_01",
+            "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+            "timestamp": 1791375118.920705,
+            "source": "SESSION",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "turnstile_status": "CLEARED",
+            "session_store_status": "PRESENT",
+            "app_auth_status": "VERIFIED",
+            "total_cookies": 0,
+            "has_cf_clearance": true,
+            "has_session_cookie": true,
+            "storage_state_path": ""
+          }
+        ],
+        "timing_evidence": [
+          {
+            "evidence_id": "ev_time_SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI_01",
+            "test_id": "SEC-M2_FUNDS-AUTHZ-001-MUT-TIMI",
+            "timestamp": 1791375118.920705,
+            "source": "TIMING",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "event_name": "execution_lifecycle",
+            "start_time": 1791375118.920705,
+            "end_time": 1791375118.920736,
+            "duration_ms": 0.030994415283203125,
+            "offset_ms": 0.0
+          }
+        ],
+        "assertions": [],
+        "evidence_graph": null
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "AUTH-INV-001",
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Tenant isolation confirmed: access refused with HTTP 403.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "run_id": "run_20261007T174158Z_d3e463",
+      "timestamp": 1791375118.920907
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-002-MUT-TIMI",
+      "status": "FAIL",
+      "evidence": {
+        "execution_id": "sim_exec_1791375118920_42969f",
+        "test_id": "EXP-M2_FUNDS-002-MUT-TIMI",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [
+          {
+            "method": "GET",
+            "url": "/api/v1/funds/deposit",
+            "status_code": 200,
+            "request_headers": {
+              "User-Agent": "AIQA-HTTPX/2.0",
+              "Accept": "application/json",
+              "Authorization": "Bearer <REDACTED>",
+              "Cookie": "__cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i"
+            },
+            "request_body": {
+              "asset": "USDC",
+              "amount": 250.0
+            },
+            "response_headers": {
+              "Content-Type": "application/json",
+              "X-Server-Time": "1791375118.921304"
+            },
+            "response_body": {
+              "success": true,
+              "wallet_balance": 1250.0,
+              "trading_balance": 250.0,
+              "tx": {
+                "tx_id": "tx_dep_1",
+                "user_id": "user_a",
+                "type": "DEPOSIT",
+                "asset": "USDC",
+                "amount": 250.0,
+                "route": "CCTP",
+                "timestamp": 1791375118.9213288,
+                "status": "CONFIRMED"
+              }
+            },
+            "latency_ms": 0.38695335388183594,
+            "request_started_at": 1791375118.920945,
+            "request_completed_at": 1791375118.921406,
+            "response_body_hash": "4f759f7e8755bab1be0e97e4079045e0f67412f9795862e52bf4a3d4f7b3a725",
+            "target_host": "api.godark-dex.com"
+          }
+        ],
+        "ui_events": [],
+        "cross_layer_trace": [],
+        "state_snapshots": [
+          {
+            "entity": "engine_state",
+            "state_before": {},
+            "state_after": {},
+            "diff": {}
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Initiating SimulationRunner test run for test: EXP-M2_FUNDS-002-MUT-TIMI",
+            "source": "SimulationRunner",
+            "timestamp": 1791375118.920956
+          },
+          {
+            "level": "INFO",
+            "message": "Injected 7 session/Cloudflare cookies from aiqa/sessions/storage_state.json",
+            "source": "HTTPXRunner",
+            "timestamp": 1791375118.921302
+          },
+          {
+            "level": "INFO",
+            "message": "HTTPX wire response: status=200 in 0.39ms",
+            "source": "HTTPXRunner",
+            "timestamp": 1791375118.9213362
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.38695335388183594,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791375118.920945,
+          1791375118.921406
+        ],
+        "hashes": {
+          "wire_hash": "953e0419a91f23e501632fe2f6f5c5827a558f3a8338fff841f4da884cb99777"
+        },
+        "execution_mode": "SIMULATION",
+        "runner_type": "SimulationRunner",
+        "target_environment": "SIMULATION",
+        "target_url": "/api/v1/funds/deposit",
+        "target_host": "api.godark-dex.com",
+        "target_identity": "SIMULATION:api.godark-dex.com",
+        "network_execution": false,
+        "run_id": "run_20261007T174158Z_d3e463",
+        "fault_injection": false,
+        "fault_source": "",
+        "request": {
+          "method": "GET",
+          "endpoint": "/api/v1/funds/deposit",
+          "body": {
+            "asset": "USDC",
+            "amount": 250.0
+          },
+          "headers": {
+            "User-Agent": "AIQA-HTTPX/2.0",
+            "Accept": "application/json",
+            "Authorization": "Bearer <REDACTED>",
+            "Cookie": "__cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i"
+          }
+        },
+        "response": {
+          "success": true,
+          "wallet_balance": 1250.0,
+          "trading_balance": 250.0,
+          "tx": {
+            "tx_id": "tx_dep_1",
+            "user_id": "user_a",
+            "type": "DEPOSIT",
+            "asset": "USDC",
+            "amount": 250.0,
+            "route": "CCTP",
+            "timestamp": 1791375118.9213288,
+            "status": "CONFIRMED"
+          },
+          "status_code": 200,
+          "body": {
+            "success": true,
+            "wallet_balance": 1250.0,
+            "trading_balance": 250.0,
+            "tx": {
+              "tx_id": "tx_dep_1",
+              "user_id": "user_a",
+              "type": "DEPOSIT",
+              "asset": "USDC",
+              "amount": 250.0,
+              "route": "CCTP",
+              "timestamp": 1791375118.9213288,
+              "status": "CONFIRMED"
+            }
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.38695335388183594,
+        "dom_evidence": [],
+        "network_evidence": [
+          {
+            "evidence_id": "ev_net_EXP-M2_FUNDS-002-MUT-TIMI_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI",
+            "timestamp": 1791375118.920945,
+            "source": "NETWORK",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "direction": "RESPONSE",
+            "method": "GET",
+            "url": "/api/v1/funds/deposit",
+            "path": "/api/v1/funds/deposit",
+            "status_code": 200,
+            "status_text": "",
+            "request_headers": {
+              "User-Agent": "AIQA-HTTPX/2.0",
+              "Accept": "application/json",
+              "Authorization": "Bearer <REDACTED>",
+              "Cookie": "__cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i"
+            },
+            "response_headers": {
+              "Content-Type": "application/json",
+              "X-Server-Time": "1791375118.921304"
+            },
+            "request_body": {
+              "asset": "USDC",
+              "amount": 250.0
+            },
+            "response_body": {
+              "success": true,
+              "wallet_balance": 1250.0,
+              "trading_balance": 250.0,
+              "tx": {
+                "tx_id": "tx_dep_1",
+                "user_id": "user_a",
+                "type": "DEPOSIT",
+                "asset": "USDC",
+                "amount": 250.0,
+                "route": "CCTP",
+                "timestamp": 1791375118.9213288,
+                "status": "CONFIRMED"
+              }
+            },
+            "latency_ms": 0.38695335388183594,
+            "target_host": "api.godark-dex.com",
+            "is_mutation": false
+          }
+        ],
+        "screenshot_evidence": [],
+        "route_evidence": [
+          {
+            "evidence_id": "ev_route_EXP-M2_FUNDS-002-MUT-TIMI_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI",
+            "timestamp": 1791375118.920945,
+            "source": "ROUTE",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "url": "/api/v1/funds/deposit",
+            "origin": "",
+            "pathname": "/api/v1/funds/deposit",
+            "hash_route": "",
+            "query_params": {},
+            "transition_type": "INIT",
+            "title": "GoDark DEX"
+          }
+        ],
+        "session_evidence": [
+          {
+            "evidence_id": "ev_sess_EXP-M2_FUNDS-002-MUT-TIMI_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI",
+            "timestamp": 1791375118.920945,
+            "source": "SESSION",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "turnstile_status": "CLEARED",
+            "session_store_status": "PRESENT",
+            "app_auth_status": "VERIFIED",
+            "total_cookies": 0,
+            "has_cf_clearance": true,
+            "has_session_cookie": true,
+            "storage_state_path": ""
+          }
+        ],
+        "timing_evidence": [
+          {
+            "evidence_id": "ev_time_EXP-M2_FUNDS-002-MUT-TIMI_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI",
+            "timestamp": 1791375118.920945,
+            "source": "TIMING",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "event_name": "execution_lifecycle",
+            "start_time": 1791375118.920945,
+            "end_time": 1791375118.921332,
+            "duration_ms": 0.38695335388183594,
+            "offset_ms": 0.0
+          }
+        ],
+        "assertions": [],
+        "evidence_graph": null
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "defect_hypothesis": "Observed unexpected response on EXP-M2_FUNDS-002-MUT-TIMI: Malformed/boundary payload was incorrectly accepted with HTTP 200.",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "reproduction_recipe": "# Reproduction recipe for EXP-M2_FUNDS-002-MUT-TIMI\n# Hypothesis: User enters deposit amount with 7 to 18 decimals (USDC only supports 6) or negative zero (-0.000000). [MUT: Injected 3500ms network delay exceeding client timeout]\ncurl -X GET 'https://api.godark-dex.com/api/v1/funds/deposit' \\\n  -H 'User-Agent: AIQA-HTTPX/2.0' \\\n  -H 'Accept: application/json' \\\n  -H 'Authorization: Bearer <REDACTED>' \\\n  -H 'Cookie: __cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i' \\",
+      "run_id": "run_20261007T174158Z_d3e463",
+      "timestamp": 1791375118.92155
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-002-MUT-TIMI-ISO-01",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "exec_1791375118924",
+        "test_id": "EXP-M2_FUNDS-002-MUT-TIMI-ISO-01",
+        "policy_decision": null,
+        "http_events": [
+          {
+            "method": "GET",
+            "url": "/api/v1/funds/deposit",
+            "status_code": 200,
+            "request_headers": {
+              "Authorization": "Bearer jwt_valid_user_a_1"
+            },
+            "request_body": {
+              "asset": "USDC",
+              "amount": 250.0
+            },
+            "response_headers": {
+              "Content-Type": "application/json"
+            },
+            "response_body": {
+              "success": true,
+              "wallet_balance": 1000.0,
+              "trading_balance": 500.0,
+              "tx": {
+                "tx_id": "tx_dep_2",
+                "user_id": "user_a",
+                "type": "DEPOSIT",
+                "asset": "USDC",
+                "amount": 250.0,
+                "route": "CCTP",
+                "timestamp": 1791375118.9240682,
+                "status": "CONFIRMED"
+              }
+            },
+            "latency_ms": 0.08893013000488281,
+            "request_started_at": 0.0,
+            "request_completed_at": 0.0,
+            "response_body_hash": "",
+            "target_host": ""
+          }
+        ],
+        "ui_events": [],
+        "cross_layer_trace": [],
+        "state_snapshots": [
+          {
+            "entity": "funds",
+            "state_before": {},
+            "state_after": {},
+            "diff": {}
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Executing API test: EXP-M2_FUNDS-002-MUT-TIMI-ISO-01 on GET /api/v1/funds/deposit",
+            "source": "APIRunner",
+            "timestamp": 1791375118.9240088
+          },
+          {
+            "level": "INFO",
+            "message": "Received status 200 in 0.09ms",
+            "source": "APIRunner",
+            "timestamp": 1791375118.924083
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.08893013000488281,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 1
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791375118.923985,
+          1791375118.924149
+        ],
+        "hashes": {
+          "wire_hash": "14c69e5bd4f642692e744963b46b11a170ad9773e0c3df2ebffc991a38892ef1"
+        },
+        "execution_mode": "SIMULATION",
+        "runner_type": "SimulationRunner",
+        "target_environment": "SIMULATION",
+        "target_url": "",
+        "target_host": "",
+        "target_identity": "",
+        "network_execution": false,
+        "run_id": "run_20261007T174158Z_d3e463",
+        "fault_injection": false,
+        "fault_source": "",
+        "request": {
+          "method": "GET",
+          "endpoint": "/api/v1/funds/deposit",
+          "body": {
+            "asset": "USDC",
+            "amount": 250.0
+          },
+          "headers": {
+            "Authorization": "Bearer jwt_valid_user_a_1"
+          }
+        },
+        "response": {
+          "success": true,
+          "wallet_balance": 1000.0,
+          "trading_balance": 500.0,
+          "tx": {
+            "tx_id": "tx_dep_2",
+            "user_id": "user_a",
+            "type": "DEPOSIT",
+            "asset": "USDC",
+            "amount": 250.0,
+            "route": "CCTP",
+            "timestamp": 1791375118.9240682,
+            "status": "CONFIRMED"
+          },
+          "status_code": 200,
+          "body": {
+            "success": true,
+            "wallet_balance": 1000.0,
+            "trading_balance": 500.0,
+            "tx": {
+              "tx_id": "tx_dep_2",
+              "user_id": "user_a",
+              "type": "DEPOSIT",
+              "asset": "USDC",
+              "amount": 250.0,
+              "route": "CCTP",
+              "timestamp": 1791375118.9240682,
+              "status": "CONFIRMED"
+            }
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.08893013000488281,
+        "dom_evidence": [],
+        "network_evidence": [
+          {
+            "evidence_id": "ev_net_EXP-M2_FUNDS-002-MUT-TIMI-ISO-01_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI-ISO-01",
+            "timestamp": 1791375118.923985,
+            "source": "NETWORK",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "direction": "RESPONSE",
+            "method": "GET",
+            "url": "/api/v1/funds/deposit",
+            "path": "/api/v1/funds/deposit",
+            "status_code": 200,
+            "status_text": "",
+            "request_headers": {
+              "Authorization": "Bearer jwt_valid_user_a_1"
+            },
+            "response_headers": {
+              "Content-Type": "application/json"
+            },
+            "request_body": {
+              "asset": "USDC",
+              "amount": 250.0
+            },
+            "response_body": {
+              "success": true,
+              "wallet_balance": 1000.0,
+              "trading_balance": 500.0,
+              "tx": {
+                "tx_id": "tx_dep_2",
+                "user_id": "user_a",
+                "type": "DEPOSIT",
+                "asset": "USDC",
+                "amount": 250.0,
+                "route": "CCTP",
+                "timestamp": 1791375118.9240682,
+                "status": "CONFIRMED"
+              }
+            },
+            "latency_ms": 0.08893013000488281,
+            "target_host": "",
+            "is_mutation": false
+          }
+        ],
+        "screenshot_evidence": [],
+        "route_evidence": [
+          {
+            "evidence_id": "ev_route_EXP-M2_FUNDS-002-MUT-TIMI-ISO-01_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI-ISO-01",
+            "timestamp": 1791375118.923985,
+            "source": "ROUTE",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "url": "",
+            "origin": "",
+            "pathname": "",
+            "hash_route": "",
+            "query_params": {},
+            "transition_type": "INIT",
+            "title": "GoDark DEX"
+          }
+        ],
+        "session_evidence": [
+          {
+            "evidence_id": "ev_sess_EXP-M2_FUNDS-002-MUT-TIMI-ISO-01_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI-ISO-01",
+            "timestamp": 1791375118.923985,
+            "source": "SESSION",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "turnstile_status": "CLEARED",
+            "session_store_status": "PRESENT",
+            "app_auth_status": "VERIFIED",
+            "total_cookies": 0,
+            "has_cf_clearance": true,
+            "has_session_cookie": true,
+            "storage_state_path": ""
+          }
+        ],
+        "timing_evidence": [
+          {
+            "evidence_id": "ev_time_EXP-M2_FUNDS-002-MUT-TIMI-ISO-01_01",
+            "test_id": "EXP-M2_FUNDS-002-MUT-TIMI-ISO-01",
+            "timestamp": 1791375118.923985,
+            "source": "TIMING",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "event_name": "execution_lifecycle",
+            "start_time": 1791375118.923985,
+            "end_time": 1791375118.924074,
+            "duration_ms": 0.08893013000488281,
+            "offset_ms": 0.0
+          }
+        ],
+        "assertions": [],
+        "evidence_graph": null
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "run_id": "run_20261007T174158Z_d3e463",
+      "timestamp": 1791375118.9243572
+    },
+    {
+      "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "sim_exec_1791375118924_150545",
+        "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [
+          {
+            "method": "POST",
+            "url": "/api/v1/faucet/request",
+            "status_code": 200,
+            "request_headers": {
+              "User-Agent": "AIQA-HTTPX/2.0",
+              "Accept": "application/json",
+              "Authorization": "Bearer <REDACTED>",
+              "Cookie": "__cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i"
+            },
+            "request_body": {},
+            "response_headers": {
+              "Content-Type": "application/json",
+              "X-Server-Time": "1791375118.925173"
+            },
+            "response_body": {
+              "status": "ok",
+              "endpoint": "/api/v1/faucet/request",
+              "timestamp": 1791375118.925184
+            },
+            "latency_ms": 0.6048679351806641,
+            "request_started_at": 1791375118.92458,
+            "request_completed_at": 1791375118.9252899,
+            "response_body_hash": "e2b610dd8d0ad2edce11e51b43d5994eaffb53502ca8cca29c9ad5013dcf5eaa",
+            "target_host": "api.godark-dex.com"
+          }
+        ],
+        "ui_events": [],
+        "cross_layer_trace": [],
+        "state_snapshots": [
+          {
+            "entity": "engine_state",
+            "state_before": {},
+            "state_after": {},
+            "diff": {}
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Initiating SimulationRunner test run for test: API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+            "source": "SimulationRunner",
+            "timestamp": 1791375118.924602
+          },
+          {
+            "level": "INFO",
+            "message": "Injected 7 session/Cloudflare cookies from aiqa/sessions/storage_state.json",
+            "source": "HTTPXRunner",
+            "timestamp": 1791375118.92517
+          },
+          {
+            "level": "INFO",
+            "message": "HTTPX wire response: status=200 in 0.60ms",
+            "source": "HTTPXRunner",
+            "timestamp": 1791375118.9251919
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.6048679351806641,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [],
+        "timestamps": [
+          1791375118.92458,
+          1791375118.9252899
+        ],
+        "hashes": {
+          "wire_hash": "b2a5d0e8eabcce446e2bb6695404b4dd08aabdf968bf4976437449de4d9b2ada"
+        },
+        "execution_mode": "SIMULATION",
+        "runner_type": "SimulationRunner",
+        "target_environment": "SIMULATION",
+        "target_url": "/api/v1/faucet/request",
+        "target_host": "api.godark-dex.com",
+        "target_identity": "SIMULATION:api.godark-dex.com",
+        "network_execution": false,
+        "run_id": "run_20261007T174158Z_d3e463",
+        "fault_injection": false,
+        "fault_source": "",
+        "request": {
+          "method": "POST",
+          "endpoint": "/api/v1/faucet/request",
+          "body": {},
+          "headers": {
+            "User-Agent": "AIQA-HTTPX/2.0",
+            "Accept": "application/json",
+            "Authorization": "Bearer <REDACTED>",
+            "Cookie": "__cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i"
+          }
+        },
+        "response": {
+          "status": "ok",
+          "endpoint": "/api/v1/faucet/request",
+          "timestamp": 1791375118.925184,
+          "status_code": 200,
+          "body": {
+            "status": "ok",
+            "endpoint": "/api/v1/faucet/request",
+            "timestamp": 1791375118.925184
+          }
+        },
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.6048679351806641,
+        "dom_evidence": [],
+        "network_evidence": [
+          {
+            "evidence_id": "ev_net_API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC_01",
+            "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+            "timestamp": 1791375118.92458,
+            "source": "NETWORK",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "direction": "RESPONSE",
+            "method": "POST",
+            "url": "/api/v1/faucet/request",
+            "path": "/api/v1/faucet/request",
+            "status_code": 200,
+            "status_text": "",
+            "request_headers": {
+              "User-Agent": "AIQA-HTTPX/2.0",
+              "Accept": "application/json",
+              "Authorization": "Bearer <REDACTED>",
+              "Cookie": "__cflb=0H28v9ux15f5263BL1Rnd4DNQgph3F81XDiR5tmKB1n; cf_clearance=ZDZLUoq2D6SPZry1tFCcWsMY4EKnyNRNaFAaWcgF85Q-1791373803-1.2.1.1-BEjT3zyzaOvbkacwRsw2mCOMU8Q.abJsWnwrlVeNKr0G33MHmZRaVQ8L7guzFFi8bDcP2Lr02sDZksjSzIooY.kTgXt49vCwmcjEUUc2ijRUhhTXbg9miq7LDFJvMpXcpIUfwPo5dDzFOog1UMI9MJ7u_P3d_O1wIbntk1vUJ2wLRVm0j.6mf0IutUA09P160KWPA6zI6XiHktnGn1XssVd0UR4kB5SA1SVB1Br2JkOgvz0Ubf6Ue61mMq4FzaGqHtWRbUdBVr9237cU6wvZEG3xKKb7NqPfwuysKovDFSj7GZhOW14aO8gkVsxM9s69my3OL39yeNKDVaC29sahb1BPFLc7oYiciuiVc4IuD0KTAa87f7vz2mvF_iWRTsdJvQsuA8AW42Oiohreqj74wd98tbDAYkJEp7EqBCqwtuazIoDLKWjgqb_XTHWXzdVhMZGaXmfi3465oXpvUV7umQ; __cf_bm=MT3oq6xYeqJa.xVNte6cUmQyC7EdVcYo2KjD.axtwH4-1791373804.9921486-1.0.1.1-z7QG0cYQVlLLxskY1VWYFPidkcpklW_oBrMlY.ITvmCnVXehxRmG2BLMsojonXU_bMrdzNqa7PWy2IA1U4DhZQlrpHHQ8ZZfbWZh4aO0HN.9yNQRRuUrLkJ9byhBEnDQ; godark_refresh=caf20301-b627-4429-8467-4213dd62e899; cf_clearance=a1xPvAr6tcPE4HHvDJ20E2Jn7k3D9lkgySF0uXrMP.c-1791373808-1.2.1.1-AMBhA5ftv4zFKzr7QuBx1zt.UgUlwZWkx11eyCDFvc2DabA6UsU0r150UtUEhz8K4xcIEPGTMGhMpPjTsefMz_X0Dte510DO3evBdrRA9_Hr1NkFkUttbUJlbt3IZrcnX0yslW8ugP48qT02..w_NlT45scnf41AVc.wGogal5p68p3BYte9irhP97cILboLH4AA1MNXdGwtOyot6weYuTmxmhU2KEo8YgVMRq_.lho7Z7T4894vCNQRJM_znclcaYn9fVW6Sq7JVVObiJ4W6gXQwKwLYv_Nbx4XTd1.ZxAEXh81IwzVXspY3XMCs6BukZa6Dbq3eZO1ug6gewh9yIuqt7E2ic0d4eCUGyuoiUs; __cf_bm=.2UBK.QiXHpox4gyUm8nrYtQG1gMyen_5B1p4NoRSNI-1791373808.7474701-1.0.1.1-opKp8HpMl5yt3HFA2EoTOXN23dgQzE0OhIJRskcKSoXtZnnKkaGnzQSLUCep7iyxDV3GX_Wr9_XBq5A4FudVtngOLm5Ml6PZEgGinIq_w7m5ZsYRlH7e12igxbfXc0b2; __cf_bm=ymg6.J0UdC2SMEYN5NnFubAalKTzaeE6F0ZXcnMcuUU-1791373809.169903-1.0.1.1-pwSZ3PlGDyJF9YfI3plF7Nm4IjSj22sbYHqdlEwKQ20de.8U98s219a58GBsnE5W4GS9JDhDSria6qml9ZAUjaYycfgFrkuRAimuXyTsvuxLBNy9WBPQadeMWlHrV66i"
+            },
+            "response_headers": {
+              "Content-Type": "application/json",
+              "X-Server-Time": "1791375118.925173"
+            },
+            "request_body": {},
+            "response_body": {
+              "status": "ok",
+              "endpoint": "/api/v1/faucet/request",
+              "timestamp": 1791375118.925184
+            },
+            "latency_ms": 0.6048679351806641,
+            "target_host": "api.godark-dex.com",
+            "is_mutation": false
+          }
+        ],
+        "screenshot_evidence": [],
+        "route_evidence": [
+          {
+            "evidence_id": "ev_route_API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC_01",
+            "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+            "timestamp": 1791375118.92458,
+            "source": "ROUTE",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "url": "/api/v1/faucet/request",
+            "origin": "",
+            "pathname": "/api/v1/faucet/request",
+            "hash_route": "",
+            "query_params": {},
+            "transition_type": "INIT",
+            "title": "GoDark DEX"
+          }
+        ],
+        "session_evidence": [
+          {
+            "evidence_id": "ev_sess_API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC_01",
+            "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+            "timestamp": 1791375118.92458,
+            "source": "SESSION",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "turnstile_status": "CLEARED",
+            "session_store_status": "PRESENT",
+            "app_auth_status": "VERIFIED",
+            "total_cookies": 0,
+            "has_cf_clearance": true,
+            "has_session_cookie": true,
+            "storage_state_path": ""
+          }
+        ],
+        "timing_evidence": [
+          {
+            "evidence_id": "ev_time_API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC_01",
+            "test_id": "API-M2_FUNDS-api_v1_faucet_request-A01-MUT-CONC",
+            "timestamp": 1791375118.92458,
+            "source": "TIMING",
+            "provenance": "SimulationRunner",
+            "metadata": {},
+            "event_name": "execution_lifecycle",
+            "start_time": 1791375118.92458,
+            "end_time": 1791375118.925185,
+            "duration_ms": 0.6048679351806641,
+            "offset_ms": 0.0
+          }
+        ],
+        "assertions": [],
+        "evidence_graph": null
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "run_id": "run_20261007T174158Z_d3e463",
+      "timestamp": 1791375118.92551
+    },
+    {
+      "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "pw_exec_1791375118925",
+        "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [],
+        "ui_events": [
+          {
+            "event_type": "navigate",
+            "target_selector": "/trade",
+            "action_data": {},
+            "timestamp": 1791375118.926042,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.007867813110351562
+          },
+          {
+            "event_type": "assert_visible",
+            "target_selector": "#nav-header",
+            "action_data": {},
+            "timestamp": 1791375118.926056,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.009059906005859375
+          }
+        ],
+        "cross_layer_trace": [],
+        "state_snapshots": [
+          {
+            "entity": "virtual_dom",
+            "state_before": {
+              "route": "/",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              }
+            },
+            "state_after": {
+              "route": "/trade",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              },
+              "modal_open": false
+            },
+            "diff": {
+              "route_changed": true,
+              "storage_diff": {}
+            }
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Starting Playwright UI run: EXP-M2_FUNDS-001-MUT-INPU",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.925579
+          },
+          {
+            "level": "INFO",
+            "message": "Applied pre-configured session store from aiqa/sessions/storage_state.json (48 cookies, 2 localStorage entries)",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.926015
+          },
+          {
+            "level": "INFO",
+            "message": "Navigated to URL: /trade",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.926049
+          },
+          {
+            "level": "INFO",
+            "message": "Assert visible passed for: #nav-header",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.926064
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.49591064453125,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [
+          "[Playwright Headless DOM Screenshot] route=/trade | layout=balanced | modal_open=False"
+        ],
+        "timestamps": [
+          1791375118.925575,
+          1791375118.926104
+        ],
+        "hashes": {
+          "dom_hash": "44d0cb7ee6c5a201c4e7ab74ae365764e16359d6e3991ddb5a602d2d20bd380a"
+        },
+        "execution_mode": "SIMULATION",
+        "runner_type": "PlaywrightRunner",
+        "target_environment": "SIMULATION",
+        "target_url": "/trade",
+        "target_host": "app.godark-dex.com",
+        "target_identity": "SIMULATION:app.godark-dex.com",
+        "network_execution": false,
+        "run_id": "run_20261007T174158Z_d3e463",
+        "fault_injection": false,
+        "fault_source": "",
+        "request": {},
+        "response": {},
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.0,
+        "dom_evidence": [
+          {
+            "evidence_id": "ev_dom_EXP-M2_FUNDS-001-MUT-INPU_01",
+            "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+            "timestamp": 1791375118.926042,
+            "source": "DOM",
+            "provenance": "PlaywrightRunner",
+            "metadata": {
+              "action": "navigate",
+              "status": "SUCCESS"
+            },
+            "selector": "/trade",
+            "exists": true,
+            "visible": true,
+            "text": "",
+            "tag_name": "",
+            "element_count": 1,
+            "attributes": {},
+            "computed_styles": {},
+            "ready_state": "complete"
+          },
+          {
+            "evidence_id": "ev_dom_EXP-M2_FUNDS-001-MUT-INPU_02",
+            "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+            "timestamp": 1791375118.926056,
+            "source": "DOM",
+            "provenance": "PlaywrightRunner",
+            "metadata": {
+              "action": "assert_visible",
+              "status": "SUCCESS"
+            },
+            "selector": "#nav-header",
+            "exists": true,
+            "visible": true,
+            "text": "",
+            "tag_name": "",
+            "element_count": 1,
+            "attributes": {},
+            "computed_styles": {},
+            "ready_state": "complete"
+          }
+        ],
+        "network_evidence": [],
+        "screenshot_evidence": [
+          {
+            "evidence_id": "ev_shot_EXP-M2_FUNDS-001-MUT-INPU_01",
+            "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+            "timestamp": 1791375118.925575,
+            "source": "SCREENSHOT",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "file_path": "[Playwright Headless DOM Screenshot] route=/trade | layout=balanced | modal_open=False",
+            "visual_hash": "0d7faf114148f6ff",
+            "width": 1280,
+            "height": 800,
+            "format": "png",
+            "byte_size": 0,
+            "route_at_capture": "/trade"
+          }
+        ],
+        "route_evidence": [
+          {
+            "evidence_id": "ev_route_EXP-M2_FUNDS-001-MUT-INPU_01",
+            "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+            "timestamp": 1791375118.925575,
+            "source": "ROUTE",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "url": "/trade",
+            "origin": "",
+            "pathname": "/trade",
+            "hash_route": "",
+            "query_params": {},
+            "transition_type": "INIT",
+            "title": "GoDark DEX"
+          }
+        ],
+        "session_evidence": [
+          {
+            "evidence_id": "ev_sess_EXP-M2_FUNDS-001-MUT-INPU_01",
+            "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+            "timestamp": 1791375118.925575,
+            "source": "SESSION",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "turnstile_status": "CLEARED",
+            "session_store_status": "PRESENT",
+            "app_auth_status": "VERIFIED",
+            "total_cookies": 0,
+            "has_cf_clearance": true,
+            "has_session_cookie": true,
+            "storage_state_path": ""
+          }
+        ],
+        "timing_evidence": [
+          {
+            "evidence_id": "ev_time_EXP-M2_FUNDS-001-MUT-INPU_01",
+            "test_id": "EXP-M2_FUNDS-001-MUT-INPU",
+            "timestamp": 1791375118.925575,
+            "source": "TIMING",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "event_name": "execution_lifecycle",
+            "start_time": 1791375118.925575,
+            "end_time": 1791375118.926071,
+            "duration_ms": 0.49591064453125,
+            "offset_ms": 0.0
+          }
+        ],
+        "assertions": [],
+        "evidence_graph": null
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "run_id": "run_20261007T174158Z_d3e463",
+      "timestamp": 1791375118.926333
+    },
+    {
+      "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+      "status": "PASS",
+      "evidence": {
+        "execution_id": "pw_exec_1791375118926",
+        "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+        "policy_decision": {
+          "approved": true,
+          "policy_name": "PolicyResolver",
+          "reason": "All execution policies approved"
+        },
+        "http_events": [],
+        "ui_events": [
+          {
+            "event_type": "navigate",
+            "target_selector": "/trade",
+            "action_data": {},
+            "timestamp": 1791375118.926812,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.007152557373046875
+          },
+          {
+            "event_type": "assert_visible",
+            "target_selector": "#nav-header",
+            "action_data": {},
+            "timestamp": 1791375118.926823,
+            "status": "SUCCESS",
+            "error_message": null,
+            "duration_ms": 0.005245208740234375
+          }
+        ],
+        "cross_layer_trace": [],
+        "state_snapshots": [
+          {
+            "entity": "virtual_dom",
+            "state_before": {
+              "route": "/",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              }
+            },
+            "state_after": {
+              "route": "/trade",
+              "storage": {
+                "theme": "dark",
+                "layout": "balanced"
+              },
+              "modal_open": false
+            },
+            "diff": {
+              "route_changed": true,
+              "storage_diff": {}
+            }
+          }
+        ],
+        "logs": [
+          {
+            "level": "INFO",
+            "message": "Starting Playwright UI run: REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.926374
+          },
+          {
+            "level": "INFO",
+            "message": "Applied pre-configured session store from aiqa/sessions/storage_state.json (48 cookies, 2 localStorage entries)",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.926789
+          },
+          {
+            "level": "INFO",
+            "message": "Navigated to URL: /trade",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.9268181
+          },
+          {
+            "level": "INFO",
+            "message": "Assert visible passed for: #nav-header",
+            "source": "PlaywrightRunner",
+            "timestamp": 1791375118.9268281
+          }
+        ],
+        "metrics": {
+          "execution_time_ms": 0.46372413635253906,
+          "memory_delta_kb": 0.0,
+          "network_calls_count": 0
+        },
+        "screenshots": [
+          "[Playwright Headless DOM Screenshot] route=/trade | layout=balanced | modal_open=False"
+        ],
+        "timestamps": [
+          1791375118.9263701,
+          1791375118.926867
+        ],
+        "hashes": {
+          "dom_hash": "44d0cb7ee6c5a201c4e7ab74ae365764e16359d6e3991ddb5a602d2d20bd380a"
+        },
+        "execution_mode": "SIMULATION",
+        "runner_type": "PlaywrightRunner",
+        "target_environment": "SIMULATION",
+        "target_url": "/trade",
+        "target_host": "app.godark-dex.com",
+        "target_identity": "SIMULATION:app.godark-dex.com",
+        "network_execution": false,
+        "run_id": "run_20261007T174158Z_d3e463",
+        "fault_injection": false,
+        "fault_source": "",
+        "request": {},
+        "response": {},
+        "traces": [],
+        "state_diff": {},
+        "execution_time_ms": 0.0,
+        "dom_evidence": [
+          {
+            "evidence_id": "ev_dom_REL-M2_FUNDS-HONESTY-001-MUT-AUTH_01",
+            "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "timestamp": 1791375118.926812,
+            "source": "DOM",
+            "provenance": "PlaywrightRunner",
+            "metadata": {
+              "action": "navigate",
+              "status": "SUCCESS"
+            },
+            "selector": "/trade",
+            "exists": true,
+            "visible": true,
+            "text": "",
+            "tag_name": "",
+            "element_count": 1,
+            "attributes": {},
+            "computed_styles": {},
+            "ready_state": "complete"
+          },
+          {
+            "evidence_id": "ev_dom_REL-M2_FUNDS-HONESTY-001-MUT-AUTH_02",
+            "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "timestamp": 1791375118.926823,
+            "source": "DOM",
+            "provenance": "PlaywrightRunner",
+            "metadata": {
+              "action": "assert_visible",
+              "status": "SUCCESS"
+            },
+            "selector": "#nav-header",
+            "exists": true,
+            "visible": true,
+            "text": "",
+            "tag_name": "",
+            "element_count": 1,
+            "attributes": {},
+            "computed_styles": {},
+            "ready_state": "complete"
+          }
+        ],
+        "network_evidence": [],
+        "screenshot_evidence": [
+          {
+            "evidence_id": "ev_shot_REL-M2_FUNDS-HONESTY-001-MUT-AUTH_01",
+            "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "timestamp": 1791375118.9263701,
+            "source": "SCREENSHOT",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "file_path": "[Playwright Headless DOM Screenshot] route=/trade | layout=balanced | modal_open=False",
+            "visual_hash": "0d7faf114148f6ff",
+            "width": 1280,
+            "height": 800,
+            "format": "png",
+            "byte_size": 0,
+            "route_at_capture": "/trade"
+          }
+        ],
+        "route_evidence": [
+          {
+            "evidence_id": "ev_route_REL-M2_FUNDS-HONESTY-001-MUT-AUTH_01",
+            "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "timestamp": 1791375118.9263701,
+            "source": "ROUTE",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "url": "/trade",
+            "origin": "",
+            "pathname": "/trade",
+            "hash_route": "",
+            "query_params": {},
+            "transition_type": "INIT",
+            "title": "GoDark DEX"
+          }
+        ],
+        "session_evidence": [
+          {
+            "evidence_id": "ev_sess_REL-M2_FUNDS-HONESTY-001-MUT-AUTH_01",
+            "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "timestamp": 1791375118.9263701,
+            "source": "SESSION",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "turnstile_status": "CLEARED",
+            "session_store_status": "PRESENT",
+            "app_auth_status": "VERIFIED",
+            "total_cookies": 0,
+            "has_cf_clearance": true,
+            "has_session_cookie": true,
+            "storage_state_path": ""
+          }
+        ],
+        "timing_evidence": [
+          {
+            "evidence_id": "ev_time_REL-M2_FUNDS-HONESTY-001-MUT-AUTH_01",
+            "test_id": "REL-M2_FUNDS-HONESTY-001-MUT-AUTH",
+            "timestamp": 1791375118.9263701,
+            "source": "TIMING",
+            "provenance": "PlaywrightRunner",
+            "metadata": {},
+            "event_name": "execution_lifecycle",
+            "start_time": 1791375118.9263701,
+            "end_time": 1791375118.9268339,
+            "duration_ms": 0.46372413635253906,
+            "offset_ms": 0.0
+          }
+        ],
+        "assertions": [],
+        "evidence_graph": null
+      },
+      "violated_invariants": [],
+      "verified_invariants": [
+        "REL-INV-001",
+        "FUNDS-INV-001",
+        "FUNDS-INV-002"
+      ],
+      "judgment_reason": "Observed wire evidence satisfies expected contract.",
+      "defect_hypothesis": null,
+      "severity": null,
+      "confidence": 1.0,
+      "reproduction_recipe": null,
+      "run_id": "run_20261007T174158Z_d3e463",
+      "timestamp": 1791375118.927103
+    }
+  ]
+}

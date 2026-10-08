@@ -1,0 +1,198 @@
+{
+  "baseline_id": "BASE-GODARK-port_exec_1791395367755",
+  "run_id": "port_exec_1791395367755",
+  "portfolio_id": "PORTFOLIO-GODARK-DEX-CANONICAL-V1",
+  "timestamp": 1791395403.398753,
+  "execution_mode": "LIVE_CDP",
+  "cdp_url": "http://127.0.0.1:9222",
+  "precondition_status": {
+    "CDP_CONNECTED": true,
+    "TARGET_TAB_FOUND": true,
+    "TARGET_ORIGIN_CONFIRMED": true,
+    "TURNSTILE_CLEAR": true,
+    "APPLICATION_ROUTE_CONFIRMED": true,
+    "SESSION_COOKIE_PRESENT": true,
+    "APPLICATION_AUTH_CONFIRMED": true,
+    "SAFETY_POLICY_ACTIVE": true,
+    "CAPABILITY_FINGERPRINT_MATCH": true
+  },
+  "verdict": "PARTIAL",
+  "tests_budgeted": 8,
+  "tests_executed": 8,
+  "tests_passed": 7,
+  "tests_failed": 1,
+  "tests_blocked": 0,
+  "tests_aborted": 0,
+  "verdicts": {
+    "TEST-SMK-01-ROOT-SHELL-CLOCK": "PASS",
+    "TEST-REG-01-CARD-DOM-RENDER": "PASS",
+    "TEST-REG-02-CANDLE-WIRE-SYNC": "PASS",
+    "TEST-HIST-01-TURNSTILE-SESSION": "PASS",
+    "TEST-BEH-04-CROSS-TRAVERSAL": "FAIL",
+    "TEST-BEH-01-BTC-TRADE-MOUNT": "PASS",
+    "TEST-BEH-02-TRANSPARENCY-AUDIT": "PASS",
+    "TEST-BEH-03-REFERRAL-SHELL": "PASS"
+  },
+  "safety_telemetry": {
+    "financial_mutation_attempt_count": 0,
+    "financial_mutation_block_count": 0,
+    "wire_financial_mutation_count": 0,
+    "status": "CLEAN"
+  },
+  "observations": [
+    {
+      "observation_id": "OBS-TEST-SMK-01-ROOT-SHELL-CLOCK-1791395373287",
+      "test_id": "TEST-SMK-01-ROOT-SHELL-CLOCK",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395369413",
+        "DOM-TEST-SMK-01-ROOT-SHELL-CLOCK-1",
+        "ev_net_TEST-SMK-01-ROOT-SHELL-CLOCK_01",
+        "ROUTE-TEST-SMK-01-ROOT-SHELL-CLOCK-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_1_SMOKE"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395373.287255
+    },
+    {
+      "observation_id": "OBS-TEST-REG-01-CARD-DOM-RENDER-1791395377841",
+      "test_id": "TEST-REG-01-CARD-DOM-RENDER",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395373308",
+        "DOM-TEST-REG-01-CARD-DOM-RENDER-1",
+        "ev_net_TEST-REG-01-CARD-DOM-RENDER_01",
+        "ROUTE-TEST-REG-01-CARD-DOM-RENDER-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_2_CORE_REGRESSION"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395377.841702
+    },
+    {
+      "observation_id": "OBS-TEST-REG-02-CANDLE-WIRE-SYNC-1791395381622",
+      "test_id": "TEST-REG-02-CANDLE-WIRE-SYNC",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395377848",
+        "ev_dom_TEST-REG-02-CANDLE-WIRE-SYNC_01",
+        "NET-TEST-REG-02-CANDLE-WIRE-SYNC-1",
+        "ev_route_TEST-REG-02-CANDLE-WIRE-SYNC_01"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_2_CORE_REGRESSION"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395381.62296
+    },
+    {
+      "observation_id": "OBS-TEST-HIST-01-TURNSTILE-SESSION-1791395384256",
+      "test_id": "TEST-HIST-01-TURNSTILE-SESSION",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395381628",
+        "DOM-TEST-HIST-01-TURNSTILE-SESSION-1",
+        "ev_net_TEST-HIST-01-TURNSTILE-SESSION_01",
+        "ev_route_TEST-HIST-01-TURNSTILE-SESSION_01"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_3_HISTORICAL_ENVIRONMENT"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395384.2561762
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-04-CROSS-TRAVERSAL-1791395392131",
+      "test_id": "TEST-BEH-04-CROSS-TRAVERSAL",
+      "contract_id": null,
+      "verdict": "VIOLATED",
+      "evidence_ids": [
+        "pw_exec_1791395384338",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_01",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_02",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_03",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_04",
+        "ev_dom_TEST-BEH-04-CROSS-TRAVERSAL_05",
+        "ev_net_TEST-BEH-04-CROSS-TRAVERSAL_01",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-1",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-2",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-3",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-4",
+        "ROUTE-TEST-BEH-04-CROSS-TRAVERSAL-5"
+      ],
+      "telemetry_summary": {
+        "verdict": "FAIL",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395392.131084
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-01-BTC-TRADE-MOUNT-1791395395557",
+      "test_id": "TEST-BEH-01-BTC-TRADE-MOUNT",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395392131",
+        "DOM-TEST-BEH-01-BTC-TRADE-MOUNT-1",
+        "ev_net_TEST-BEH-01-BTC-TRADE-MOUNT_01",
+        "ROUTE-TEST-BEH-01-BTC-TRADE-MOUNT-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395395.557042
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-02-TRANSPARENCY-AUDIT-1791395399357",
+      "test_id": "TEST-BEH-02-TRANSPARENCY-AUDIT",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395395567",
+        "DOM-TEST-BEH-02-TRANSPARENCY-AUDIT-1",
+        "ev_net_TEST-BEH-02-TRANSPARENCY-AUDIT_01",
+        "ROUTE-TEST-BEH-02-TRANSPARENCY-AUDIT-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395399.357141
+    },
+    {
+      "observation_id": "OBS-TEST-BEH-03-REFERRAL-SHELL-1791395403393",
+      "test_id": "TEST-BEH-03-REFERRAL-SHELL",
+      "contract_id": null,
+      "verdict": "VERIFIED",
+      "evidence_ids": [
+        "pw_exec_1791395399363",
+        "DOM-TEST-BEH-03-REFERRAL-SHELL-1",
+        "ev_net_TEST-BEH-03-REFERRAL-SHELL_01",
+        "ROUTE-TEST-BEH-03-REFERRAL-SHELL-1"
+      ],
+      "telemetry_summary": {
+        "verdict": "PASS",
+        "tier": "TIER_4_EXTENDED_BEHAVIORAL"
+      },
+      "cycle_number": 1,
+      "timestamp": 1791395403.3934982
+    }
+  ],
+  "duration_ms": 35643.14389228821,
+  "ledger_entries_recorded": 29
+}

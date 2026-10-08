@@ -1,0 +1,34 @@
+{
+  "MLS-APP-CAP-ROUTE-05-initial_render": {
+    "milestone_id": "MLS-APP-CAP-ROUTE-05-initial_render",
+    "objective_id": "COV-OBJ-ROUTE-APP-CAP-ROUTE-05",
+    "capability_id": "APP-CAP-ROUTE-05",
+    "surface": "/card",
+    "behavior_type": "initial_render",
+    "expected_behavior": "Verified initial render of /card surface",
+    "required_evidence_types": [
+      "DOM_EVIDENCE"
+    ],
+    "first_verified_at": 1791375046.0805252,
+    "last_verified_at": 1791375046.0805252,
+    "last_verified_cycle": 1,
+    "verification_count": 1,
+    "evidence_fingerprint": "b4df9af4cee1d144",
+    "observation_fingerprint": "23d23d907cf04fec",
+    "dom_capability_fingerprint": "",
+    "network_contract_fingerprint": "",
+    "status": "SATISFIED",
+    "evidence_ids": [
+      "EV-CARD-BASE-01"
+    ],
+    "baseline_version": "v1.0",
+    "raw_evidence_summary": {
+      "route": "/card",
+      "container_present": true
+    },
+    "normalized_observations": {
+      "surface": "/card",
+      "status": "MOUNTED"
+    }
+  }
+}

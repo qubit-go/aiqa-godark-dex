@@ -1,0 +1,8 @@
+{
+  "latest_run_id": "run_20261007T222155Z_e9584f",
+  "run_file": "artifacts/run_run_20261007T222155Z_e9584f.json",
+  "timestamp": 1791391917.096551,
+  "execution_mode": "SIMULATION",
+  "target_environment": "SIMULATION",
+  "total_tests": 33
+}
